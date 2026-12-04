@@ -419,3 +419,80 @@ th { background: rgba(90, 220, 180, 0.1); }
 .r2 { color: #b9c4c0 !important; } .r1 { color: #e5b443 !important; } .r3 { color: #d08a55 !important; }
 .bet-msg.bad { color: #ff9a9a; }
 @media (max-width: 760px) { .links { background: #04211e; } }
+
+/* ---------- PC home page: the full logo is part of the background ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+  .site-bg.home { background: var(--bg) url("background-logo.jpg?v=8") center center / cover no-repeat; }
+  .hero-art { display: none; }
+  /* Fill the first screen and keep the text under the logo */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 0 5vh; border-bottom: 0;
+  }
+  .hero .eyebrow, .hero p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+  .hero p { color: var(--text); margin-bottom: 26px; }
+  .site-bg.home ~ section { background: rgba(3, 26, 23, 0.72); }
+}
+/* Extra-wide screens: fit the art to the height so the whole logo shows, with the soft art filling the sides */
+@media (min-width: 900px) and (min-aspect-ratio: 9/5) {
+  .site-bg.home {
+    background:
+      url("background-logo-wide.webp?v=8") center top 64px / auto calc(100% - 64px) no-repeat,
+      var(--bg) url("background.jpg?v=8") center / cover no-repeat;
+  }
+}
+
+/* ---------- PC home page: moving background ----------
+   Layers over the logo art: swaying trees, leaves blowing across, then the letters with a shine on top.
+   The frames line up exactly with the background picture (same size and position as "cover"). */
+.bg-anim { display: none; }
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+  .site-bg.home .bg-anim { display: block; position: absolute; inset: 0; overflow: hidden; container-type: size; }
+  .bg-frame {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: max(100cqw, calc(100cqh * 1920 / 1067)); aspect-ratio: 1920 / 1067;
+  }
+  .bg-frame > * { position: absolute; display: block; }
+
+  .trees { transform-origin: 50% 100%; will-change: transform; }
+  .trees-l { left: 0; top: 66.154%; width: 30.769%; height: 33.846%; animation: sway 5.5s ease-in-out infinite alternate; }
+  .trees-r { left: 62.393%; top: 72.308%; width: 37.607%; height: 27.692%; animation: sway 7s ease-in-out -2s infinite alternate; }
+  @keyframes sway { from { transform: skewX(-1.6deg); } to { transform: skewX(1.6deg); } }
+
+  .leaves { position: absolute; inset: 0; }
+  .leaf { position: absolute; left: 0; top: var(--t); animation: blow var(--d) linear var(--dl) infinite; will-change: transform; }
+  .leaf i {
+    display: block; width: var(--s); height: calc(var(--s) * 0.6);
+    background: linear-gradient(135deg, #8be37c 0%, #2fa356 55%, #16673a 100%);
+    border-radius: 0 100% 0 100%; opacity: 0.85;
+    box-shadow: 0 0 8px rgba(110, 230, 150, 0.35);
+    animation: flutter var(--f) ease-in-out infinite alternate;
+  }
+  @keyframes blow { from { transform: translateX(-6vw); } to { transform: translateX(106vw); } }
+  @keyframes flutter {
+    0%   { transform: translateY(-4vh) rotate(-25deg) rotateX(0deg); }
+    50%  { transform: translateY(3vh) rotate(60deg) rotateX(45deg); }
+    100% { transform: translateY(-2vh) rotate(150deg) rotateX(0deg); }
+  }
+
+  .letters, .shine { left: 25.641%; top: 36.923%; width: 48.718%; height: 32.308%; }
+  .shine {
+    -webkit-mask: url("letters.webp?v=8") center / 100% 100% no-repeat;
+    mask: url("letters.webp?v=8") center / 100% 100% no-repeat;
+    background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%) no-repeat;
+    background-size: 300% 100%;
+    animation: shine 6s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0%   { background-position: 110% 0; }
+    45%, 100% { background-position: -10% 0; }
+  }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 9/5) {
+  .bg-frame { top: 64px; transform: translateX(-50%); width: auto; height: calc(100cqh - 64px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bg-anim *, .bg-anim *::before { animation: none !important; }
+  .leaves { display: none; }
+}
