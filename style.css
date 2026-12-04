@@ -421,7 +421,7 @@ th { background: rgba(90, 220, 180, 0.1); }
 
 /* ---------- PC home page: the full logo is part of the background ---------- */
 @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
-  .site-bg.home { background: var(--bg) url("sky.jpg?v=11") center center / cover no-repeat; }
+  .site-bg.home { background: var(--bg) url("sky.jpg?v=12") center center / cover no-repeat; }
   .hero-art { display: none; }
   /* Fill the first screen and keep the text under the logo */
   .hero {
@@ -437,8 +437,8 @@ th { background: rgba(90, 220, 180, 0.1); }
 @media (min-width: 900px) and (min-aspect-ratio: 9/5) {
   .site-bg.home {
     background:
-      url("sky-wide.webp?v=11") center top 64px / auto calc(100% - 64px) no-repeat,
-      var(--bg) url("background.jpg?v=11") center / cover no-repeat;
+      url("sky-wide.webp?v=12") center top 64px / auto calc(100% - 64px) no-repeat,
+      var(--bg) url("background.jpg?v=12") center / cover no-repeat;
   }
 }
 
@@ -453,6 +453,8 @@ th { background: rgba(90, 220, 180, 0.1); }
     width: max(100cqw, calc(100cqh * 1920 / 1067)); aspect-ratio: 1920 / 1067;
   }
   .bg-frame > * { position: absolute; display: block; }
+  /* The logo scrolls away with the page (script.js sets --sy); the sky behind it stays put. */
+  .bg-frame.logo-frame { transform: translate(-50%, calc(-50% - var(--sy, 0px))); will-change: transform; }
 
   .trees { transform-origin: 50% 100%; will-change: transform; }
   .trees-l { left: 0; top: 66.154%; width: 30.769%; height: 33.846%; animation: sway 5.5s ease-in-out infinite alternate; }
@@ -482,8 +484,8 @@ th { background: rgba(90, 220, 180, 0.1); }
     filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
   .shine { position: absolute; display: block; left: 25.641%; top: 36.923%; width: 48.718%; height: 32.308%; }
   .shine {
-    -webkit-mask: url("letters-shine.webp?v=11") center / 100% 100% no-repeat;
-    mask: url("letters-shine.webp?v=11") center / 100% 100% no-repeat;
+    -webkit-mask: url("letters-shine.webp?v=12") center / 100% 100% no-repeat;
+    mask: url("letters-shine.webp?v=12") center / 100% 100% no-repeat;
     background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%) no-repeat;
     background-size: 300% 100%;
     animation: shine 6s ease-in-out infinite;
@@ -495,6 +497,7 @@ th { background: rgba(90, 220, 180, 0.1); }
 }
 @media (min-width: 900px) and (min-aspect-ratio: 9/5) {
   .bg-frame { top: 64px; transform: translateX(-50%); width: auto; height: calc(100cqh - 64px); }
+  .bg-frame.logo-frame { transform: translate(-50%, calc(-1 * var(--sy, 0px))); }
 }
 @media (prefers-reduced-motion: reduce) {
   .bg-anim *, .bg-anim *::before { animation: none !important; }
