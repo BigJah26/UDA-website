@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bet | United Dueling Amity</title>
+<meta name="description" content="Bet your UDA Scales on official matches. Log in with Discord: your Scales are the same as in the server.">
+<meta property="og:title" content="Bet | United Dueling Amity">
+<meta property="og:description" content="Bet your UDA Scales on official matches. Log in with Discord: your Scales are the same as in the server.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://unitedduelingamity.org/uda-logo.jpg">
+<meta name="theme-color" content="#f6faf7">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="bet">
+<div class="site-bg" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="./" class="logo"><img src="logo-mark.png" alt="" onerror="this.remove()"><span class="grad-text">UDA</span></a>
+    <button class="menu-btn" aria-label="Menu">&#9776;</button>
+    <div class="links">
+      <a href="./" data-page="home">Home</a>
+      <a href="leaderboard.html" data-page="leaderboard">Leaderboard</a>
+      <a href="bet.html" data-page="bet">Bet</a>
+      <a href="tournaments.html" data-page="tournaments">Tournaments</a>
+      <a href="staff.html" data-page="staff">Staff</a>
+      <a href="rules.html" data-page="rules">Rules</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="wrap">
+    <div class="eyebrow">Prediction Market</div>
+    <h1>Bet</h1>
+    <p>Bet your Scales on official matches. Log in with Discord and use the same Scales you have in the server.</p>
+    <div class="divider"></div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap reveal stack">
+    <div>
+      <div class="card account" id="account">
+        <div class="account-out" id="account-out">
+          <div>
+            <h3>Log in to bet</h3>
+            <p class="note">Your Scales and bets are tied to your Discord account. You need to be in the UDA server.</p>
+          </div>
+          <a class="btn btn-primary" id="login-btn" href="#">Log in with Discord <span class="arrow">&rarr;</span></a>
+        </div>
+        <div class="account-in" id="account-in" hidden>
+          <img class="avatar" id="me-avatar" alt="">
+          <div class="who-box">
+            <strong id="me-name"></strong>
+            <span class="note" id="me-balance"></span>
+          </div>
+          <button class="btn btn-ghost" id="logout-btn" type="button">Log out</button>
+        </div>
+      </div>
+      <p class="bet-msg" id="bet-msg" role="status" hidden></p>
+    </div>
+
+    <div>
+      <h2 class="small">Open matches</h2>
+      <div class="divider"></div>
+      <div id="markets" class="markets"></div>
+      <p class="note" id="markets-note">Loading open matches...</p>
+      <p class="note">Winners split the losing side's Scales and always earn at least 10%. If nobody picked the winner, or a match is cancelled, everyone gets their Scales back. It's one bet per match, and you can't bet on your own match.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap reveal">
+    <h2>Prove yourself in the <span class="grad-text">arena</span></h2>
+    <div class="divider"></div>
+    <p class="sub" style="margin: 0 auto 30px;">Whether you lead a clan or you're just getting started, this is where reputations are made.</p>
+    <a class="btn btn-primary" href="https://discord.gg/K6JbJSNu7H" target="_blank" rel="noopener">Join UDA on Discord <span class="arrow">&rarr;</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    &copy; <span data-year></span> United Dueling Amity. Not affiliated with Roblox Corporation.
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="bet.js"></script>
+</body>
+</html>
