@@ -91,9 +91,8 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 }
 .hero p { color: var(--muted); max-width: 600px; margin: 14px auto 34px; font-size: 1.06rem; }
 .hero-art {
-  display: block; width: 100%; max-width: 980px; height: auto; margin: -24px auto 26px;
-  -webkit-mask-image: radial-gradient(ellipse 56% 56% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 56% 56% at 50% 50%, #000 62%, transparent 100%);
+  display: block; width: 86%; max-width: 380px; height: auto; margin: -20px auto 22px;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
 }
 .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
@@ -422,7 +421,7 @@ th { background: rgba(90, 220, 180, 0.1); }
 
 /* ---------- PC home page: the full logo is part of the background ---------- */
 @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
-  .site-bg.home { background: var(--bg) url("background-logo-clean.jpg?v=9") center center / cover no-repeat; }
+  .site-bg.home { background: var(--bg) url("sky.jpg?v=11") center center / cover no-repeat; }
   .hero-art { display: none; }
   /* Fill the first screen and keep the text under the logo */
   .hero {
@@ -438,13 +437,13 @@ th { background: rgba(90, 220, 180, 0.1); }
 @media (min-width: 900px) and (min-aspect-ratio: 9/5) {
   .site-bg.home {
     background:
-      url("background-logo-clean-wide.webp?v=9") center top 64px / auto calc(100% - 64px) no-repeat,
-      var(--bg) url("background.jpg?v=9") center / cover no-repeat;
+      url("sky-wide.webp?v=11") center top 64px / auto calc(100% - 64px) no-repeat,
+      var(--bg) url("background.jpg?v=11") center / cover no-repeat;
   }
 }
 
 /* ---------- PC home page: moving background ----------
-   Layers over the logo art: swaying trees, leaves blowing across, then the letters with a shine on top.
+   Layers over the sky: swaying trees, leaves blowing across, then the dragons and letters with a shine on top.
    The frames line up exactly with the background picture (same size and position as "cover"). */
 .bg-anim { display: none; }
 @media (min-width: 900px) and (min-aspect-ratio: 4/3) {
@@ -476,14 +475,15 @@ th { background: rgba(90, 220, 180, 0.1); }
     100% { transform: translateY(-2vh) rotate(150deg) rotateX(0deg); }
   }
 
-  /* The letters gently float. The background under them has the letters removed, so nothing doubles. */
+  /* The dragons and letters are their own layer in front of the sky, and gently float. */
   .float { inset: 0; animation: float 4.5s ease-in-out infinite alternate; will-change: transform; }
   @keyframes float { from { transform: translateY(0.15%); } to { transform: translateY(-0.25%); } }
-  .letters { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
-  .letters, .shine { position: absolute; display: block; left: 25.641%; top: 36.923%; width: 48.718%; height: 32.308%; }
+  .emblem { position: absolute; display: block; left: 23.248%; top: 2.462%; width: 51.282%; height: 90.462%;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
+  .shine { position: absolute; display: block; left: 25.641%; top: 36.923%; width: 48.718%; height: 32.308%; }
   .shine {
-    -webkit-mask: url("letters-shine.webp?v=10") center / 100% 100% no-repeat;
-    mask: url("letters-shine.webp?v=10") center / 100% 100% no-repeat;
+    -webkit-mask: url("letters-shine.webp?v=11") center / 100% 100% no-repeat;
+    mask: url("letters-shine.webp?v=11") center / 100% 100% no-repeat;
     background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%) no-repeat;
     background-size: 300% 100%;
     animation: shine 6s ease-in-out infinite;
