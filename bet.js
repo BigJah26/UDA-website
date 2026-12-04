@@ -52,7 +52,6 @@
   }
 
   // ----- account -----
-  $('login-btn').href = HERALD + '/auth/login';
   $('login-btn').addEventListener('click', ev => {
     ev.preventDefault();
     let nonce = '';
