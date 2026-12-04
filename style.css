@@ -90,6 +90,11 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
   margin: 18px 0;
 }
 .hero p { color: var(--muted); max-width: 600px; margin: 14px auto 34px; font-size: 1.06rem; }
+.hero-art {
+  display: block; width: 100%; max-width: 980px; height: auto; margin: -24px auto 26px;
+  -webkit-mask-image: radial-gradient(ellipse 56% 56% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 56% 56% at 50% 50%, #000 62%, transparent 100%);
+}
 .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 /* Buttons */
