@@ -298,3 +298,13 @@ if (nextEvent) {
     nextEvent.appendChild(card);
   });
 }
+
+// Home page on PC: the logo scrolls with the page while the sky behind it stays still.
+(() => {
+  const bg = document.querySelector('.site-bg.home');
+  if (!bg) return;
+  let queued = false;
+  const update = () => { queued = false; bg.style.setProperty('--sy', window.scrollY + 'px'); };
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+})();
