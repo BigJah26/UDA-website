@@ -14,24 +14,33 @@
   let me = null;           // the signed-in person, or null
   const picks = {};        // market id -> { option, amount }
 
-  // ----- sign-in token -----
-  // After Discord login, Herald sends people here with #token=... or #error=...
-  // The fragment never leaves the browser; save it and clear it from the address bar.
-  const hash = new URLSearchParams(location.hash.slice(1));
-  if (hash.get('token')) {
-    try { localStorage.setItem(TOKEN_KEY, hash.get('token')); } catch (e) { /* private mode */ }
-  }
-  if (hash.has('token') || hash.has('error')) history.replaceState(null, '', location.pathname);
-  const token = () => { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } };
-  const forget = () => { try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ } };
-
   function show(text, good) {
     const box = $('bet-msg');
     box.textContent = text;
     box.className = 'bet-msg ' + (good ? 'ok' : 'bad');
     box.hidden = !text;
   }
-  if (hash.get('error')) show(hash.get('error'), false);
+
+  // ----- sign-in token -----
+  // Login starts here: the page makes a random nonce, keeps it in this tab, and sends it to Herald.
+  // Herald sends people back with #token=...&nonce=... (or #error=...&nonce=...). The page only accepts
+  // a reply whose nonce matches the one it made, so a link someone shares can't sign you in as them.
+  const NONCE_KEY = 'herald_login_nonce';
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (hash.has('token') || hash.has('error')) {
+    history.replaceState(null, '', location.pathname + location.search);  // clear it from the address bar
+    let expected = null;
+    try { expected = sessionStorage.getItem(NONCE_KEY); sessionStorage.removeItem(NONCE_KEY); } catch (e) { /* ignore */ }
+    if (!expected || hash.get('nonce') !== expected) {
+      show('That sign-in link was not started from this browser. Please log in again.', false);
+    } else if (hash.get('token')) {
+      try { localStorage.setItem(TOKEN_KEY, hash.get('token')); } catch (e) { /* private mode */ }
+    } else {
+      show(hash.get('error'), false);
+    }
+  }
+  const token = () => { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } };
+  const forget = () => { try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* ignore */ } };
 
   async function api(path, options = {}) {
     const headers = { ...(options.headers || {}) };
@@ -44,6 +53,18 @@
 
   // ----- account -----
   $('login-btn').href = HERALD + '/auth/login';
+  $('login-btn').addEventListener('click', ev => {
+    ev.preventDefault();
+    let nonce = '';
+    try {
+      nonce = crypto.randomUUID ? crypto.randomUUID()
+        : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+      sessionStorage.setItem(NONCE_KEY, nonce);
+    } catch (e) {
+      return show('Your browser is blocking storage, so logging in won\'t work here. Try a normal (not private) window.', false);
+    }
+    location.href = HERALD + '/auth/login?nonce=' + encodeURIComponent(nonce);
+  });
   $('logout-btn').addEventListener('click', () => { forget(); me = null; renderAccount(); loadMarkets(); });
 
   function renderAccount() {
