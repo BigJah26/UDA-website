@@ -398,7 +398,7 @@ h2.small { font-size: clamp(1.3rem, 3vw, 1.7rem); }
   --grad-text: linear-gradient(110deg, #a6e05a 0%, #4fd98f 50%, #39dcc3 100%);
 }
 .site-bg { background-color: var(--bg); }
-section { background: rgba(3, 26, 23, 0.55); }
+section { background: rgba(3, 26, 23, 0.3); backdrop-filter: none; -webkit-backdrop-filter: none; }
 footer { background: rgba(3, 22, 20, 0.92); color: var(--muted); }
 nav { background: rgba(4, 30, 27, 0.85); }
 .logo img { box-shadow: 0 0 0 2px #04211e, 0 0 0 3px var(--line-strong); }
