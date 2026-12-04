@@ -419,3 +419,26 @@ th { background: rgba(90, 220, 180, 0.1); }
 .r2 { color: #b9c4c0 !important; } .r1 { color: #e5b443 !important; } .r3 { color: #d08a55 !important; }
 .bet-msg.bad { color: #ff9a9a; }
 @media (max-width: 760px) { .links { background: #04211e; } }
+
+/* ---------- PC home page: the full logo is part of the background ---------- */
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+  .site-bg.home { background: var(--bg) url("background-logo.jpg?v=7") center center / cover no-repeat; }
+  .hero-art { display: none; }
+  /* Fill the first screen and keep the text under the logo */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 0 0 5vh; border-bottom: 0;
+  }
+  .hero .eyebrow, .hero p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+  .hero p { color: var(--text); margin-bottom: 26px; }
+  .site-bg.home ~ section { background: rgba(3, 26, 23, 0.72); }
+}
+/* Extra-wide screens: fit the art to the height so the whole logo shows, with the soft art filling the sides */
+@media (min-width: 900px) and (min-aspect-ratio: 9/5) {
+  .site-bg.home {
+    background:
+      url("background-logo-wide.webp?v=7") center top 64px / auto calc(100% - 64px) no-repeat,
+      var(--bg) url("background.jpg?v=7") center / cover no-repeat;
+  }
+}
