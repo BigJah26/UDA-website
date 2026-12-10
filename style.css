@@ -33,7 +33,7 @@ body {
 /* Full-site background: white center with lime and teal wisps at the sides */
 .site-bg {
   position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background: var(--bg) url("background.jpg") center top / cover no-repeat;
+  background: var(--bg) url("background-clean.jpg?v=16") center top / cover no-repeat;
 }
 /* Sections below the hero sit on a light veil so the wisps stay subtle */
 section { background: rgba(250, 253, 251, 0.78); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
@@ -395,7 +395,7 @@ th { background: rgba(90, 220, 180, 0.1); }
 .page-hero { position: relative; overflow: hidden; }
 .page-hero::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: 420px; aspect-ratio: 600 / 588;
-  transform: translate(-50%, -50%); background: url("ring.webp?v=13") center / contain no-repeat;
+  transform: translate(-50%, -50%); background: url("ring-dragons.webp?v=17") center / contain no-repeat;
   opacity: .34; pointer-events: none;
 }
 .page-hero .wrap { position: relative; }
@@ -412,7 +412,7 @@ th { background: rgba(90, 220, 180, 0.1); }
    --go  the letters leaving      --pass  flying through the ring      --land  the banners arriving */
 .flight { padding: 0; border: 0; background: none; --go: 0; --pass: 0; --land: 1; --mx: 0; --my: 0; }
 .stage { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 20px 56px; }
-.sky { position: absolute; inset: 0; background: url("sky.jpg?v=12") center / cover no-repeat; }
+.sky { position: absolute; inset: 0; background: url("sky-clean.jpg?v=16") center / cover no-repeat; }
 .portal, .intro, .arrival { position: relative; }
 .portal { width: min(440px, 92vw); aspect-ratio: 600 / 588; }
 .portal img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -567,9 +567,9 @@ th { background: rgba(90, 220, 180, 0.1); }
 .live .grove-r { right: 0; transform: translateX(calc(var(--pass) * 80%)) scale(calc(1 + var(--pass))); }
 .tree {
   position: absolute; bottom: -2%; left: var(--x); height: var(--h); aspect-ratio: 1 / 2; margin-left: calc(var(--h) * -.1);
-  fill: var(--c); transform-origin: 50% 100%; overflow: visible;
+  width: auto; max-width: none; transform-origin: 50% 100%;
   animation: sway var(--d) ease-in-out var(--dl) infinite alternate;
 }
 .grove-r .tree { left: auto; right: var(--x); margin: 0 calc(var(--h) * -.1) 0 0; }
-@keyframes sway { from { transform: rotate(-2.4deg) skewX(1.2deg); } to { transform: rotate(2.4deg) skewX(-1.2deg); } }
+@keyframes sway { from { transform: rotate(-1.5deg) skewX(1deg); } to { transform: rotate(1.5deg) skewX(-1deg); } }
 @media (max-width: 760px) { .live .grove { width: 34vw; height: 30%; } }

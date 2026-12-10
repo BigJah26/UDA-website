@@ -27,23 +27,13 @@
     sky.appendChild(s);
   }
 
-  // A pine drawn as tiers of branches, wider toward the ground.
-  function pine() {
-    const tiers = 8, left = [], right = [];
-    for (let i = 1; i <= tiers; i++) {
-      const y = 8 + i * 21, w = 7 + i * 5;
-      left.push(`${50 - w - rand(0, 5)},${y + rand(-3, 4)}`, `${50 - w * 0.42},${y - 6}`);
-      right.unshift(`${50 + w * 0.42},${y - 6}`, `${50 + w + rand(0, 5)},${y + rand(-3, 4)}`);
-    }
-    return `<polygon points="50,0 ${left.join(' ')} 46,174 46,200 54,200 54,174 ${right.join(' ')}"/>`;
-  }
-  // [how far in from the edge, height, colour]; far trees first so near ones sit on top
-  const GROVE = [['22%', '62%', '#0a3b33'], ['52%', '40%', '#0a3b33'], ['2%', '98%', '#031d19'],
-                 ['30%', '50%', '#041f1b'], ['68%', '28%', '#052520'], ['12%', '70%', '#021512']];
+  // [how far in from the edge, height, picture]; far trees first so near ones sit on top
+  const GROVE = [['22%', '66%', 'pine-far'], ['52%', '44%', 'pine-far'], ['2%', '100%', 'pine-1'],
+                 ['30%', '54%', 'pine-2'], ['68%', '30%', 'pine-2'], ['12%', '74%', 'pine-1']];
   flight.querySelectorAll('.grove').forEach(grove => {
     if (grove.childElementCount) return;
-    grove.innerHTML = GROVE.map(([x, h, c]) =>
-      `<svg class="tree" viewBox="0 0 100 200" style="--x:${x};--h:${h};--c:${c};--d:${rand(2.6, 4.4).toFixed(2)}s;--dl:-${rand(0, 4).toFixed(2)}s">${pine()}</svg>`
+    grove.innerHTML = GROVE.map(([x, h, pic]) =>
+      `<img class="tree" src="${pic}.webp?v=19" width="480" height="960" alt="" style="--x:${x};--h:${h};--d:${rand(2.8, 4.6).toFixed(2)}s;--dl:-${rand(0, 4).toFixed(2)}s">`
     ).join('');
   });
 
