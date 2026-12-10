@@ -11,6 +11,42 @@
   const intro = flight.querySelector('.intro');
   const arrival = flight.querySelector('.arrival');
 
+  /* ---------- stars and trees ---------- */
+  // A fixed "random" sequence, so the sky and trees look the same on every visit.
+  let seed = 7;
+  const rand = (from, to) => { seed = (seed * 16807) % 2147483647; return from + (seed / 2147483647) * (to - from); };
+
+  const sky = document.getElementById('stars');
+  const count = window.innerWidth < 760 ? 60 : 130;
+  for (let i = 0; i < count && sky.childElementCount < count; i++) {
+    const s = document.createElement('span');
+    const glint = i % 14 === 0;
+    s.className = glint ? 'star glint' : 'star';
+    s.style.cssText = `left:${rand(0, 100)}%;top:${rand(0, 100)}%;--s:${(glint ? rand(2.5, 3.5) : rand(1, 2.6)).toFixed(1)}px;`
+      + `--d:${rand(1.2, 3.6).toFixed(2)}s;--dl:-${rand(0, 4).toFixed(2)}s`;
+    sky.appendChild(s);
+  }
+
+  // A pine drawn as tiers of branches, wider toward the ground.
+  function pine() {
+    const tiers = 8, left = [], right = [];
+    for (let i = 1; i <= tiers; i++) {
+      const y = 8 + i * 21, w = 7 + i * 5;
+      left.push(`${50 - w - rand(0, 5)},${y + rand(-3, 4)}`, `${50 - w * 0.42},${y - 6}`);
+      right.unshift(`${50 + w * 0.42},${y - 6}`, `${50 + w + rand(0, 5)},${y + rand(-3, 4)}`);
+    }
+    return `<polygon points="50,0 ${left.join(' ')} 46,174 46,200 54,200 54,174 ${right.join(' ')}"/>`;
+  }
+  // [how far in from the edge, height, colour]; far trees first so near ones sit on top
+  const GROVE = [['22%', '62%', '#0a3b33'], ['52%', '40%', '#0a3b33'], ['2%', '98%', '#031d19'],
+                 ['30%', '50%', '#041f1b'], ['68%', '28%', '#052520'], ['12%', '70%', '#021512']];
+  flight.querySelectorAll('.grove').forEach(grove => {
+    if (grove.childElementCount) return;
+    grove.innerHTML = GROVE.map(([x, h, c]) =>
+      `<svg class="tree" viewBox="0 0 100 200" style="--x:${x};--h:${h};--c:${c};--d:${rand(2.6, 4.4).toFixed(2)}s;--dl:-${rand(0, 4).toFixed(2)}s">${pine()}</svg>`
+    ).join('');
+  });
+
   /* ---------- the banners ---------- */
   const list = document.getElementById('banners');
   const note = document.getElementById('arena-note');
