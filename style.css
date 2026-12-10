@@ -514,3 +514,32 @@ th { background: rgba(90, 220, 180, 0.1); }
   .live .banners { margin: 14px 0 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .shine { display: none; } }
+
+/* ---------- Home: the banners wave in the same wind as the leaves ----------
+   Three movements together: the cloth swings from its rod, folds of light and shadow
+   roll across it, and the swallowtail bottom flaps. */
+.banner-cloth {
+  position: relative; isolation: isolate; transform-origin: 50% 0;
+  animation: banner-swing 4.2s ease-in-out infinite alternate, banner-hem 2.1s ease-in-out infinite alternate;
+}
+.banner-cloth::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -91.4px; right: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(100deg,
+    rgba(0,0,0,0) 0, rgba(0,0,0,.28) 22px, rgba(0,0,0,0) 45px, rgba(255,255,255,.16) 68px, rgba(0,0,0,0) 90px);
+  animation: banner-folds 3.2s linear infinite;
+}
+/* each banner is a beat apart so they never move in step */
+.banner.p2 .banner-cloth { animation-delay: -1.4s, -.6s; }
+.banner.p3 .banner-cloth { animation-delay: -2.9s, -1.3s; }
+.banner.p2 .banner-cloth::after { animation-delay: -1.1s; }
+.banner.p3 .banner-cloth::after { animation-delay: -2.2s; }
+@keyframes banner-swing {
+  from { transform: perspective(600px) rotateY(-9deg) skewX(-1.8deg); }
+  to   { transform: perspective(600px) rotateY(9deg) skewX(1.8deg); }
+}
+@keyframes banner-hem {
+  from { clip-path: polygon(0 0, 100% 0, 100% 100%, 75% calc(100% - 22px), 50% calc(100% - 30px), 25% calc(100% - 9px), 0 calc(100% - 8px)); }
+  to   { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 75% calc(100% - 9px), 50% calc(100% - 30px), 25% calc(100% - 22px), 0 100%); }
+}
+/* the folds repeat every 91.4px across, so shifting by that much loops without a jump */
+@keyframes banner-folds { from { transform: translateX(0); } to { transform: translateX(91.4px); } }
