@@ -76,7 +76,7 @@ function playClick(el, e) {
 const CLICK_DELAY = 380; // milliseconds to wait so the animation is visible
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.querySelectorAll('.btn').forEach(btn => {
+document.querySelectorAll('a.btn').forEach(btn => {
   btn.addEventListener('click', e => {
     if (reduceMotion || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
@@ -160,7 +160,7 @@ if (boardBody) {
     if (rows.length === 0) {
       const tr = document.createElement('tr');
       tr.innerHTML = `<td colspan="${isPlayers ? 4 : 3}" class="empty-row"></td>`;
-      tr.firstChild.textContent = EMPTY_TEXT[board];
+      tr.firstChild.textContent = failed ? "The standings can't be loaded right now." : EMPTY_TEXT[board];
       boardBody.appendChild(tr);
     }
     rows.forEach((r, i) => {
@@ -272,21 +272,6 @@ if (pastList) {
 
 /* ---------- Home page previews ---------- */
 
-const topClans = document.getElementById('preview-clans');
-if (topClans) {
-  getStandings('clans').then(({ rows, live }) => {
-    if (!live) return; // keep the "season hasn't started" message
-    topClans.innerHTML = '';
-    rows.slice(0, 3).forEach((r, i) => {
-      const row = document.createElement('div');
-      row.className = 'mini-row';
-      row.innerHTML = `<span class="pos r${i + 1}">#${i + 1}</span><span class="who"></span><span class="pts">${Number(r.score).toLocaleString()}</span>`;
-      row.querySelector('.who').textContent = cleanName(r.name);
-      topClans.appendChild(row);
-    });
-  });
-}
-
 const nextEvent = document.getElementById('preview-event');
 if (nextEvent) {
   getTournaments().then(events => {
@@ -298,13 +283,3 @@ if (nextEvent) {
     nextEvent.appendChild(card);
   });
 }
-
-// Home page on PC: the logo scrolls with the page while the sky behind it stays still.
-(() => {
-  const bg = document.querySelector('.site-bg.home');
-  if (!bg) return;
-  let queued = false;
-  const update = () => { queued = false; bg.style.setProperty('--sy', window.scrollY + 'px'); };
-  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
-  update();
-})();

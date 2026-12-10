@@ -72,28 +72,6 @@ nav .wrap { display: flex; align-items: center; justify-content: space-between; 
 .links a:hover::after { transform: scaleX(1); }
 .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.5rem; cursor: pointer; }
 
-/* Hero */
-.hero {
-  padding: 64px 0 90px;
-  text-align: center;
-  position: relative;
-  border-bottom: 1px solid var(--line);
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.eyebrow { color: var(--deep); font-weight: 700; letter-spacing: 4px; font-size: 0.78rem; text-transform: uppercase; }
-.hero h1 {
-  font-family: 'Cinzel', serif; font-weight: 800; color: var(--stone);
-  font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.1;
-  margin: 18px 0;
-}
-.hero p { color: var(--muted); max-width: 600px; margin: 14px auto 34px; font-size: 1.06rem; }
-.hero-art {
-  display: block; width: 86%; max-width: 380px; height: auto; margin: -20px auto 22px;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.4));
-}
 .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
 /* Buttons */
@@ -187,10 +165,6 @@ h2 { font-family: 'Cinzel', serif; font-weight: 700; color: var(--stone); font-s
 }
 .card.callout:hover, .card.preview:hover { background: linear-gradient(160deg, #e6f5ec 0%, #d8efe2 100%); }
 .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: var(--stone); font-weight: 700; }
-.card h3::before {
-  content: "\2726"; margin-right: 8px; font-size: .85em;
-  background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
-}
 .card p { color: var(--muted); font-size: 0.95rem; }
 
 /* Leaderboard */
@@ -242,7 +216,6 @@ td.empty-row { text-align: center; color: var(--muted); padding: 28px 18px; }
   display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; letter-spacing: .5px;
   border-radius: 999px; background: rgba(40, 180, 110, 0.12); color: var(--deep); margin-bottom: 6px;
 }
-.event h3::before { content: none; }
 .result-line { margin-top: 4px; }
 .result-line span { color: var(--muted); }
 .result-line strong { color: var(--stone); }
@@ -342,7 +315,6 @@ h2.small { font-size: clamp(1.3rem, 3vw, 1.7rem); }
   .menu-btn { display: block; }
   th, td { padding: 12px 12px; }
   section { padding: 60px 0; }
-  .hero { padding: 40px 0 70px; }
   .page-hero { padding: 48px 0 40px; }
   .callout { flex-direction: column; align-items: flex-start; }
 }
@@ -419,87 +391,126 @@ th { background: rgba(90, 220, 180, 0.1); }
 .bet-msg.bad { color: #ff9a9a; }
 @media (max-width: 760px) { .links { background: #04211e; } }
 
-/* ---------- PC home page: the full logo is part of the background ---------- */
-@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
-  .site-bg.home { background: var(--bg) url("sky.jpg?v=12") center center / cover no-repeat; }
-  .hero-art { display: none; }
-  /* Fill the first screen and keep the text under the logo */
-  .hero {
-    min-height: calc(100vh - 64px);
-    display: flex; flex-direction: column; justify-content: flex-end;
-    padding: 0 0 5vh; border-bottom: 0;
-  }
-  .hero .eyebrow, .hero p { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
-  .hero p { color: var(--text); margin-bottom: 26px; }
-  .site-bg.home ~ section { background: rgba(3, 26, 23, 0.72); }
+/* ---------- Inner pages: the dragon ring sits behind the title ---------- */
+.page-hero { position: relative; overflow: hidden; }
+.page-hero::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 420px; aspect-ratio: 600 / 588;
+  transform: translate(-50%, -50%); background: url("ring.webp?v=13") center / contain no-repeat;
+  opacity: .34; pointer-events: none;
 }
-/* Extra-wide screens: fit the art to the height so the whole logo shows, with the soft art filling the sides */
-@media (min-width: 900px) and (min-aspect-ratio: 9/5) {
-  .site-bg.home {
-    background:
-      url("sky-wide.webp?v=12") center top 64px / auto calc(100% - 64px) no-repeat,
-      var(--bg) url("background.jpg?v=12") center / cover no-repeat;
-  }
-}
+.page-hero .wrap { position: relative; }
 
-/* ---------- PC home page: moving background ----------
-   Layers over the sky: swaying trees, leaves blowing across, then the dragons and letters with a shine on top.
-   The frames line up exactly with the background picture (same size and position as "cover"). */
-.bg-anim { display: none; }
-@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
-  .site-bg.home .bg-anim { display: block; position: absolute; inset: 0; overflow: hidden; container-type: size; }
-  .bg-frame {
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    width: max(100cqw, calc(100cqh * 1920 / 1067)); aspect-ratio: 1920 / 1067;
-  }
-  .bg-frame > * { position: absolute; display: block; }
-  /* The logo scrolls away with the page (script.js sets --sy); the sky behind it stays put. */
-  .bg-frame.logo-frame { transform: translate(-50%, calc(-50% - var(--sy, 0px))); will-change: transform; }
+/* ---------- Home: what the UDA does ---------- */
+.pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 30px; }
+.pillars div { border-top: 2px solid var(--line-strong); padding-top: 14px; }
+.pillars dt { font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; }
+.pillars dd { color: var(--muted); font-size: .95rem; }
 
-  .trees { transform-origin: 50% 100%; will-change: transform; }
-  .trees-l { left: 0; top: 66.154%; width: 30.769%; height: 33.846%; animation: sway 5.5s ease-in-out infinite alternate; }
-  .trees-r { left: 62.393%; top: 72.308%; width: 37.607%; height: 27.692%; animation: sway 7s ease-in-out -2s infinite alternate; }
-  @keyframes sway { from { transform: skewX(-1.6deg); } to { transform: skewX(1.6deg); } }
+/* ---------- Home: the flight through the ring ----------
+   Without .live (no script, reduced motion, very short screens) this is a normal stacked page.
+   With .live the stage stays put while you scroll, and flight.js sets these from 0 to 1:
+   --go  the letters leaving      --pass  flying through the ring      --land  the banners arriving */
+.flight { padding: 0; border: 0; background: none; --go: 0; --pass: 0; --land: 1; --mx: 0; --my: 0; }
+.stage { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 20px 56px; }
+.sky { position: absolute; inset: 0; background: url("sky.jpg?v=12") center / cover no-repeat; }
+.portal, .intro, .arrival { position: relative; }
+.portal { width: min(440px, 92vw); aspect-ratio: 600 / 588; }
+.portal img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.letters { position: absolute; inset: 0; }
+.shine {
+  position: absolute; left: 4.667%; top: 38.095%; width: 95%; height: 35.714%;
+  -webkit-mask: url("letters-shine.webp?v=12") center / 100% 100% no-repeat;
+          mask: url("letters-shine.webp?v=12") center / 100% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) no-repeat;
+  background-size: 300% 100%;
+  animation: shine 6s ease-in-out infinite;
+}
+@keyframes shine { 0% { background-position: 110% 0; } 45%, 100% { background-position: -10% 0; } }
+.intro p { max-width: 600px; margin: 0 auto 24px; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+.stage button.btn { border: 1px solid var(--line-strong); font: inherit; font-weight: 600; cursor: pointer; color: var(--text); }
+.leaves, .trees, #enter { display: none; }
+.arrival { width: min(760px, 100%); margin-top: 64px; }
+.arrival h2 { text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.arena-note { color: var(--muted); max-width: 440px; margin: 0 auto; }
 
-  .leaves { position: absolute; inset: 0; }
-  .leaf { position: absolute; left: 0; top: var(--t); animation: blow var(--d) linear var(--dl) infinite; will-change: transform; }
-  .leaf i {
-    display: block; width: var(--s); height: calc(var(--s) * 0.6);
-    background: linear-gradient(135deg, #8be37c 0%, #2fa356 55%, #16673a 100%);
-    border-radius: 0 100% 0 100%; opacity: 0.85;
-    box-shadow: 0 0 8px rgba(110, 230, 150, 0.35);
-    animation: flutter var(--f) ease-in-out infinite alternate;
-  }
-  @keyframes blow { from { transform: translateX(-6vw); } to { transform: translateX(106vw); } }
-  @keyframes flutter {
-    0%   { transform: translateY(-4vh) rotate(-25deg) rotateX(0deg); }
-    50%  { transform: translateY(3vh) rotate(60deg) rotateX(45deg); }
-    100% { transform: translateY(-2vh) rotate(150deg) rotateX(0deg); }
-  }
+/* The top three clans, hung as banners. #1 hangs longest, in the middle. */
+.banners { list-style: none; display: flex; justify-content: center; align-items: flex-start; gap: clamp(8px, 3vw, 36px); margin: 22px 0 30px; perspective: 800px; }
+.banner {
+  --len: 220px; --tone: #0f6b66; --at: 0;
+  flex: 1 1 0; max-width: 200px; min-width: 0; position: relative; transform-origin: 50% 0;
+}
+.banner::before { content: ""; position: absolute; left: -6px; right: -6px; top: -5px; height: 7px; border-radius: 4px; background: linear-gradient(#e7f6f1, #6e9d92); }
+.banner-cloth {
+  min-height: var(--len); padding: 22px 8px 44px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  background: linear-gradient(90deg, rgba(0,0,0,.28), transparent 30%, rgba(255,255,255,.08) 52%, transparent 72%, rgba(0,0,0,.28)), var(--tone);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 30px), 0 100%);
+}
+.banner-rank { font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1; }
+.banner-name { font-weight: 700; font-size: clamp(.82rem, 3vw, 1.05rem); overflow-wrap: anywhere; line-height: 1.25; }
+.banner-score { margin-top: auto; font-variant-numeric: tabular-nums; font-weight: 700; font-size: clamp(1rem, 4vw, 1.5rem); line-height: 1.2; }
+.banner-score small { display: block; font-size: .68rem; font-weight: 500; opacity: .85; }
+.banner.p1 { order: 2; --len: 290px; --tone: #12795a; }
+.banner.p2 { order: 1; --len: 240px; --tone: #0f6670; --at: .18; }
+.banner.p3 { order: 3; --len: 215px; --tone: #175a4a; --at: .32; }
+.banner.p1 .banner-rank { color: #ffd76a; }
 
-  /* The dragons and letters are their own layer in front of the sky, and gently float. */
-  .float { inset: 0; animation: float 4.5s ease-in-out infinite alternate; will-change: transform; }
-  @keyframes float { from { transform: translateY(0.15%); } to { transform: translateY(-0.25%); } }
-  .emblem { position: absolute; display: block; left: 23.248%; top: 2.462%; width: 51.282%; height: 90.462%;
-    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35)); }
-  .shine { position: absolute; display: block; left: 25.641%; top: 36.923%; width: 48.718%; height: 32.308%; }
-  .shine {
-    -webkit-mask: url("letters-shine.webp?v=12") center / 100% 100% no-repeat;
-    mask: url("letters-shine.webp?v=12") center / 100% 100% no-repeat;
-    background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.95) 50%, transparent 58%) no-repeat;
-    background-size: 300% 100%;
-    animation: shine 6s ease-in-out infinite;
-  }
-  @keyframes shine {
-    0%   { background-position: 110% 0; }
-    45%, 100% { background-position: -10% 0; }
-  }
+.flight.live { height: 340vh; }
+.flight.live .stage {
+  position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px);
+  overflow: hidden; padding: 0; display: block; perspective: 900px;
 }
-@media (min-width: 900px) and (min-aspect-ratio: 9/5) {
-  .bg-frame { top: 64px; transform: translateX(-50%); width: auto; height: calc(100cqh - 64px); }
-  .bg-frame.logo-frame { transform: translate(-50%, calc(-1 * var(--sy, 0px))); }
+.live .sky { transform: scale(calc(1.04 + var(--pass) * .3)) translate(calc(var(--mx) * -8px), calc(var(--my) * -8px)); }
+.live .portal {
+  position: absolute; left: 50%; top: 40%; width: min(94vw, 72vh, 720px);
+  transform: translate(-50%, -50%) rotateY(calc(var(--mx) * 9deg)) rotateX(calc(var(--my) * -7deg));
+  transform-style: preserve-3d;
 }
-@media (prefers-reduced-motion: reduce) {
-  .bg-anim *, .bg-anim *::before { animation: none !important; }
-  .leaves { display: none; }
+/* Fly through: the ring swells past the edges of the screen and is gone */
+.live .ring {
+  transform: scale(calc(1 + var(--pass) * var(--pass) * 5.5)) rotate(calc(var(--pass) * 28deg));
+  opacity: calc((1 - var(--pass)) * 3);
+  filter: brightness(1.35) drop-shadow(0 0 18px rgba(40,220,180,.35));
 }
+.live .letters { transform: translateZ(calc(40px + var(--go) * 620px)); opacity: calc(1 - var(--go) * 1.15); }
+.live .intro {
+  position: absolute; left: 20px; right: 20px; bottom: 4vh;
+  opacity: calc(1 - var(--go) * 2.5); transform: translateY(calc(var(--go) * 60px));
+}
+.live #enter { display: inline-flex; }
+.live .leaves { display: block; position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+/* --z is how deep a leaf is: nearer leaves rush past sooner and faster */
+.live .leaf {
+  --travel: calc(var(--pass) * (500px + var(--z) * 900px));
+  position: absolute; left: var(--x); top: var(--y);
+  transform: translate3d(calc(var(--mx) * var(--z) * -40px), calc(var(--my) * var(--z) * -30px), calc(var(--travel) - (1 - var(--z)) * 260px)) rotate(var(--r));
+  opacity: calc(1.6 - var(--pass) * (1 + var(--z)));
+}
+.leaf i {
+  display: block; width: var(--s); height: calc(var(--s) * .6); border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, #8be37c 0%, #2fa356 55%, #16673a 100%);
+  box-shadow: 0 0 8px rgba(110,230,150,.35);
+  animation: flutter var(--f) ease-in-out infinite alternate;
+}
+@keyframes flutter { from { transform: translateY(-8px) rotate(-20deg) rotateX(0); } to { transform: translateY(10px) rotate(45deg) rotateX(55deg); } }
+.live .trees { display: block; position: absolute; bottom: 0; transform-origin: 50% 100%; pointer-events: none; opacity: calc(1 - var(--pass) * 1.1); }
+.live .trees-l { left: 0; width: 30%; transform: translateX(calc(var(--pass) * -70%)) scale(calc(1 + var(--pass))); }
+.live .trees-r { right: 0; width: 38%; transform: translateX(calc(var(--pass) * 70%)) scale(calc(1 + var(--pass))); }
+.live .arrival {
+  position: absolute; left: 50%; top: 50%; margin: 0; width: min(760px, 100% - 32px);
+  transform: translate(-50%, -50%) scale(calc(.4 + var(--land) * .6));
+  opacity: calc(var(--land) * 3);
+}
+/* Each banner drops and unfurls a beat after the one before it */
+.live .banner {
+  --in: clamp(0, (var(--land) - var(--at)) * 1.7, 1);
+  transform: translateY(calc((1 - var(--in)) * -60px)) rotateX(calc((1 - var(--in)) * -92deg));
+  opacity: calc(var(--in) * 2);
+}
+@media (max-height: 700px) {
+  .live .banner { --len: 180px; }
+  .live .banner.p1 { --len: 215px; }
+  .live .banner.p3 { --len: 165px; }
+  .live .arrival h2 { font-size: 1.5rem; }
+  .live .banners { margin: 14px 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .shine { display: none; } }
