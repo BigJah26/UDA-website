@@ -2,7 +2,7 @@
    UDA website script (shared by every page)
    ============================================================ */
 
-// Herald (Banner Points and duelist rankings) runs on Railway.
+// Herald (Clan Glory standings and Match Predictions) runs on Railway.
 // Paste Herald's Railway address here, with no slash at the end.
 const HERALD = 'https://web-production-cc302.up.railway.app';
 
@@ -11,26 +11,11 @@ const DUKE = 'https://ido-bot.onrender.com';
 
 const API = {
   clans: HERALD.includes('YOUR-HERALD') ? '' : HERALD + '/leaderboard',
-  players: HERALD.includes('YOUR-HERALD') ? '' : HERALD + '/players',
   tournaments: DUKE + '/tournaments',
   pastResults: DUKE + '/past-results'
 };
 
-// Shown until Herald is connected.
-const SAMPLE = {
-  clans: [],
-  players: []
-};
-
-const LABELS = {
-  clans: { name: 'Clan', score: 'Banner Points' },
-  players: { name: 'Duelist', score: 'Wins' }
-};
-
-const EMPTY_TEXT = {
-  clans: 'No Banner Points have been awarded yet.',
-  players: 'No fights have been recorded yet.'
-};
+const COMING_SOON = 'Glory standings are coming soon.';
 
 // Clan roles end in '//' in Discord. Never show that on the website.
 function cleanName(name) {
@@ -102,14 +87,40 @@ async function getJSON(url) {
   return res.json();
 }
 
-async function getStandings(board) {
-  if (!API[board]) return { rows: SAMPLE[board], live: false };
+// Clan Glory from Herald's /leaderboard:
+// { "updated": "2026-12-14T18:00:00Z", "clans": [{ "rank": 1, "name": "UDA", "tag": "UDA", "region": "NA",
+//   "glory": 1200, "change": 40, "honor": 87 }] }   "change" is null for a clan new since the last update.
+async function getGlory() {
+  if (!API.clans) return { rows: [], updated: null, live: false };
   try {
-    const rows = await getJSON(API[board]);
-    return { rows: rows.sort((a, b) => b.score - a.score), live: true };
+    const data = await getJSON(API.clans);
+    const rows = Array.isArray(data?.clans) ? data.clans : [];
+    rows.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || b.glory - a.glory);
+    return { rows, updated: data?.updated || null, live: true };
   } catch (e) {
-    return { rows: SAMPLE[board], live: false, failed: true };
+    return { rows: [], updated: null, live: false, failed: true };
   }
+}
+
+function fmtNum(n) {
+  return Number(n || 0).toLocaleString();
+}
+
+// "+40", "-12", "±0", or "New" for a clan that wasn't in the last update
+function fmtChange(change) {
+  if (change === null || change === undefined) return 'New';
+  return change > 0 ? '+' + fmtNum(change) : change < 0 ? '\u2212' + fmtNum(-change) : '\u00b10';
+}
+
+function changeClass(change) {
+  if (change === null || change === undefined) return 'chg new';
+  return change > 0 ? 'chg up' : change < 0 ? 'chg down' : 'chg';
+}
+
+function fmtUpdated(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return 'Last updated ' + d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 }
 
 // Tournament format from Duke:
@@ -144,62 +155,47 @@ function eventCard(ev) {
   return card;
 }
 
-/* ---------- Leaderboard page ---------- */
+/* ---------- Leaderboard page (Clan Glory) ---------- */
 
 const boardBody = document.getElementById('board-body');
 if (boardBody) {
-  async function loadBoard(board) {
-    document.getElementById('col-name').textContent = LABELS[board].name;
-    document.getElementById('col-score').textContent = LABELS[board].score;
-    const isPlayers = board === 'players';
-    document.getElementById('col-losses').hidden = !isPlayers;  // Duelists get a separate Losses column
-    const note = document.getElementById('board-note');
-    const { rows, live, failed } = await getStandings(board);
-
+  const note = document.getElementById('board-note');
+  getGlory().then(({ rows, updated, live, failed }) => {
     boardBody.innerHTML = '';
     if (rows.length === 0) {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td colspan="${isPlayers ? 4 : 3}" class="empty-row"></td>`;
-      tr.firstChild.textContent = failed ? "The standings can't be loaded right now." : EMPTY_TEXT[board];
+      tr.innerHTML = '<td colspan="5" class="empty-row"></td>';
+      tr.firstChild.textContent = failed ? "The standings can't be loaded right now." : COMING_SOON;
       boardBody.appendChild(tr);
     }
     rows.forEach((r, i) => {
       const tr = document.createElement('tr');
-      const cls = i < 3 ? 'r' + (i + 1) : '';
-      tr.innerHTML = `<td class="rank ${cls}">#${i + 1}</td><td><span class="who"></span><span class="sub"></span></td><td class="score"></td>`
-        + (isPlayers ? '<td class="score losses"></td>' : '');
-      tr.querySelector('.who').textContent = board === 'clans' ? cleanName(r.name) : r.name;
-      if (board === 'players') {
-        // Duelists: separate Wins and Losses columns, with clan, streak and bounty under the name
-        tr.querySelector('.score').textContent = Number(r.wins ?? r.score).toLocaleString();
-        tr.querySelector('.losses').textContent = Number(r.losses ?? 0).toLocaleString();
-        const bits = [];
-        if (r.clan) bits.push(cleanName(r.clan));
-        if (r.streak >= 2) bits.push(`🔥 ${r.streak} in a row`);
-        if (r.bounty > 0) bits.push(`🎯 ${Number(r.bounty).toLocaleString()} BP bounty`);
-        tr.querySelector('.sub').textContent = bits.join(' · ');
-      } else {
-        tr.querySelector('.score').textContent = Number(r.score).toLocaleString();
-        tr.querySelector('.sub').remove();
-      }
+      const rank = r.rank || i + 1;
+      tr.innerHTML = `<td class="rank ${rank <= 3 ? 'r' + rank : ''}"></td>`
+        + '<td><span class="who"></span><span class="sub"></span><span class="sub narrow-only"></span></td>'
+        + '<td class="score"></td><td class="score wide-only"><span></span></td><td class="score honor wide-only"></td>';
+      const cells = tr.children;
+      cells[0].textContent = '#' + rank;
+      tr.querySelector('.who').textContent = cleanName(r.name);
+      const tagBits = [];
+      if (r.tag && r.tag.toLowerCase() !== String(r.name).toLowerCase()) tagBits.push('[' + r.tag + ']');
+      if (r.region) tagBits.push(r.region);
+      const sub = tr.querySelectorAll('.sub');
+      if (tagBits.length) sub[0].textContent = tagBits.join(' \u00b7 '); else sub[0].remove();
+      sub[1].innerHTML = '<span></span> \u00b7 Honor <span></span>';
+      sub[1].children[0].className = changeClass(r.change);
+      sub[1].children[0].textContent = fmtChange(r.change);
+      sub[1].children[1].textContent = fmtNum(r.honor) + '%';
+      cells[2].textContent = fmtNum(r.glory);
+      cells[3].firstChild.className = changeClass(r.change);
+      cells[3].firstChild.textContent = fmtChange(r.change);
+      cells[4].textContent = fmtNum(r.honor) + '%';
       boardBody.appendChild(tr);
     });
 
-    if (live) note.textContent = 'Live standings from Herald.';
-    else if (failed) note.textContent = 'Live data is unavailable right now. Please check back soon.';
-    else note.textContent = EMPTY_TEXT[board];
-  }
-
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', e => {
-      playClick(tab, e);
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      loadBoard(tab.dataset.board);
-    });
+    // With no rows, the table itself says why, so the note under it stays empty
+    note.textContent = rows.length ? (fmtUpdated(updated) || 'Official standings from Dueling Grounds.') : '';
   });
-
-  loadBoard('clans');
 }
 
 /* ---------- Tournaments page ---------- */
