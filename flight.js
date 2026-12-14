@@ -1,7 +1,7 @@
 /* ============================================================
    Home page: the flight through the dragon ring.
    Scrolling moves the camera forward and lands on the top three clans.
-   Uses getStandings and cleanName from script.js.
+   Uses getGlory, fmtNum, COMING_SOON and cleanName from script.js.
    ============================================================ */
 
 (() => {
@@ -41,17 +41,18 @@
   const list = document.getElementById('banners');
   const note = document.getElementById('arena-note');
 
-  getStandings('clans').then(({ rows, live }) => {
+  getGlory().then(({ rows, live }) => {
     const top = rows.slice(0, 3);
     if (!live) { note.textContent = "The standings can't be loaded right now. Please check back soon."; return; }
-    if (!top.length) { note.textContent = "No Banner Points have been awarded yet. The first clan to score hangs its banner here."; return; }
+    if (!top.length) { note.textContent = COMING_SOON; return; }
     note.hidden = true;
     top.forEach((r, i) => {
       const li = document.createElement('li');
       li.className = 'banner p' + (i + 1);
       li.innerHTML = `<div class="banner-cloth"><span class="banner-rank">${i + 1}</span><span class="banner-name"></span>
-        <span class="banner-score">${Number(r.score).toLocaleString()}<small>Banner Points</small></span></div>`;
+        <span class="banner-score"><span class="glory"></span><small>Glory</small></span></div>`;
       li.querySelector('.banner-name').textContent = cleanName(r.name);
+      li.querySelector('.glory').textContent = fmtNum(r.glory);
       list.appendChild(li);
     });
   });

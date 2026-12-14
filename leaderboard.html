@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leaderboard | United Dueling Amity</title>
-<meta name="description" content="Live clan Banner Points and player rankings for UDA Dueling Grounds competition.">
-<meta property="og:title" content="Leaderboard | United Dueling Amity">
-<meta property="og:description" content="Live clan Banner Points and player rankings for UDA Dueling Grounds competition.">
+<title>Clan Glory | United Dueling Amity</title>
+<meta name="description" content="Official Clan Glory standings from Dueling Grounds, shared by the UDA.">
+<meta property="og:title" content="Clan Glory | United Dueling Amity">
+<meta property="og:description" content="Official Clan Glory standings from Dueling Grounds, shared by the UDA.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://unitedduelingamity.org/uda-logo.jpg">
 <meta name="theme-color" content="#04211e">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body data-page="leaderboard">
 <div class="site-bg" aria-hidden="true"></div>
@@ -38,8 +38,8 @@
 
 <header class="page-hero">
   <div class="wrap">
-    <h1>Leaderboard</h1>
-    <p>Where every clan and dueler stands in UDA competition.</p>
+    <h1>Clan Glory</h1>
+    <p>Where every clan stands, from the official Dueling Grounds clan stats.</p>
     <div class="divider"></div>
   </div>
 </header>
@@ -47,25 +47,21 @@
 <section>
   <div class="wrap reveal stack">
     <div>
-      <div class="tabs">
-        <button class="tab active" data-board="clans">Clans (Banner Points)</button>
-        <button class="tab" data-board="players">Duelists (Wins &amp; Losses)</button>
-      </div>
       <div class="board">
         <table>
-          <thead><tr><th>Rank</th><th id="col-name">Clan</th><th class="score" id="col-score">Banner Points</th><th class="score" id="col-losses" hidden>Losses</th></tr></thead>
-          <tbody id="board-body"></tbody>
+          <thead><tr><th>Rank</th><th>Clan</th><th class="score">Glory</th><th class="score wide-only">Change</th><th class="score wide-only">Honor</th></tr></thead>
+          <tbody id="board-body"><tr><td colspan="5" class="empty-row">Loading standings...</td></tr></tbody>
         </table>
       </div>
-      <p class="note" id="board-note">The season has not started yet. No Banner Points have been awarded.</p>
+      <p class="note" id="board-note"></p>
     </div>
 
     <div>
       <h2 class="small">How rankings work</h2>
       <div class="divider"></div>
       <div class="grid">
-        <div class="card"><h3>Banner Points</h3><p>Every win earns your clan 100 BP and every loss still earns 40 BP. Tournament champions earn a bonus of 50 BP per bracket. Herald updates the standings as fights are recorded.</p></div>
-        <div class="card"><h3>Duelist Rankings</h3><p>Herald records the winner and loser of every fight. Duelists are ranked by wins, and fewer losses breaks a tie. Every win in a row puts a bigger bounty on your head, and whoever beats you claims it for their clan.</p></div>
+        <div class="card"><h3>Glory</h3><p>Glory is the official clan score in Dueling Grounds. Clans earn it in matchmade duels. Clans are ranked by Glory, highest first.</p></div>
+        <div class="card"><h3>Change and Honor</h3><p>Change shows how much Glory a clan gained or lost since the last update. Honor is the clan's official Honor rating. UDA staff post new standings regularly.</p></div>
       </div>
     </div>
   </div>
@@ -86,6 +82,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=13"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>
