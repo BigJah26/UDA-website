@@ -49,9 +49,10 @@
     top.forEach((r, i) => {
       const li = document.createElement('li');
       li.className = 'banner p' + (i + 1);
-      li.innerHTML = `<div class="banner-cloth"><span class="banner-rank">${i + 1}</span><span class="banner-name"></span>
+      li.innerHTML = `<div class="banner-cloth"><span class="banner-rank">${i + 1}</span><a class="banner-name"></a>
         <span class="banner-score"><span class="glory"></span><small>Glory</small></span></div>`;
       li.querySelector('.banner-name').textContent = cleanName(r.name);
+      if (r.key) li.querySelector('.banner-name').href = 'clan.html?c=' + encodeURIComponent(r.key);
       li.querySelector('.glory').textContent = fmtNum(r.glory);
       list.appendChild(li);
     });
