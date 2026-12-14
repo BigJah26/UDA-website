@@ -172,11 +172,12 @@ if (boardBody) {
       const tr = document.createElement('tr');
       const rank = r.rank || i + 1;
       tr.innerHTML = `<td class="rank ${rank <= 3 ? 'r' + rank : ''}"></td>`
-        + '<td><span class="who"></span><span class="sub"></span><span class="sub narrow-only"></span></td>'
+        + '<td><a class="who"></a><span class="sub"></span><span class="sub narrow-only"></span></td>'
         + '<td class="score"></td><td class="score wide-only"><span></span></td><td class="score honor wide-only"></td>';
       const cells = tr.children;
       cells[0].textContent = '#' + rank;
       tr.querySelector('.who').textContent = cleanName(r.name);
+      if (r.key) tr.querySelector('.who').href = 'clan.html?c=' + encodeURIComponent(r.key);
       const tagBits = [];
       if (r.tag && r.tag.toLowerCase() !== String(r.name).toLowerCase()) tagBits.push('[' + r.tag + ']');
       if (r.region) tagBits.push(r.region);

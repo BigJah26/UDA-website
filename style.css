@@ -582,3 +582,32 @@ th { background: rgba(90, 220, 180, 0.1); }
 .grove-r .tree { left: auto; right: var(--x); margin: 0 calc(var(--h) * -.1) 0 0; }
 @keyframes sway { from { transform: rotate(-1.5deg) skewX(1deg); } to { transform: rotate(1.5deg) skewX(-1deg); } }
 @media (max-width: 760px) { .live .grove { width: 34vw; height: 30%; } }
+
+/* ---------- Clan page: stat tiles and Glory charts ---------- */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+@media (max-width: 760px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stat-label { color: var(--muted); font-size: .76rem; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 700; }
+.stat-value { color: var(--stone); font-size: clamp(1.4rem, 5vw, 1.9rem); font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stat-sub { color: var(--muted); font-size: .82rem; }
+.chart-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 20px 12px; }
+.chart-card h2.small { margin-bottom: 4px; }
+.chart-hint { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+.chart { position: relative; width: 100%; outline: none; border-radius: 8px; touch-action: pan-y; }
+.chart:focus-visible { box-shadow: 0 0 0 2px var(--line-strong); }
+.chart svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: rgba(158, 191, 181, 0.14); stroke-width: 1; }
+.chart .axis { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart .end-label { fill: var(--text); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chart .crosshair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.chart-tip { position: absolute; pointer-events: none; background: #04211e; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; font-size: .82rem; white-space: nowrap; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.6); }
+.tip-date { color: var(--muted); font-size: .76rem; }
+.tip-row { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.tip-row strong { color: var(--text); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.tip-key { width: 12px; height: 2px; border-radius: 1px; display: inline-block; }
+.tip-extra { color: var(--muted); font-size: .76rem; }
+a.who { color: var(--text); text-decoration: none; font-weight: 600; }
+a.who:hover, a.who:focus-visible { color: var(--deep); text-decoration: underline; }
+a.banner-name { color: inherit; text-decoration: none; }
+a.banner-name:hover, a.banner-name:focus-visible { text-decoration: underline; }
+#clan-body:not([hidden]) { display: grid; gap: 22px; }
