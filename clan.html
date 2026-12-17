@@ -13,19 +13,16 @@
 <link rel="icon" type="image/png" href="favicon.png?v=3">
 <link rel="icon" href="favicon.ico?v=3" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body data-page="leaderboard">
-<div class="site-bg" aria-hidden="true"></div>
 
-<nav>
-  <div class="wrap">
-    <a href="./" class="logo"><img src="logo-mark.png?v=3" alt="" onerror="this.remove()"><span class="grad-text">UDA</span></a>
-    <button class="menu-btn" aria-label="Menu">&#9776;</button>
-    <div class="links">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="bar" aria-label="Main">
+  <div class="bar-in">
+    <a href="./" class="logo"><img src="logo-mark.png?v=3" alt="" width="38" height="38">UDA</a>
+    <div class="links" id="site-links">
       <a href="./" data-page="home">Home</a>
       <a href="leaderboard.html" data-page="leaderboard">Leaderboard</a>
       <a href="bet.html" data-page="bet">Match Predictions</a>
@@ -33,19 +30,22 @@
       <a href="staff.html" data-page="staff">Staff</a>
       <a href="rules.html" data-page="rules">Rules</a>
     </div>
+    <a class="btn btn-gold btn-sm bar-join" aria-label="Join Discord" href="https://discord.gg/K6JbJSNu7H" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span>Join Discord</span></a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-controls="site-links" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
   </div>
 </nav>
 
 <header class="page-hero">
-  <div class="wrap">
+  <div class="hero-text">
     <h1 id="clan-name">Clan</h1>
     <p id="clan-sub">Loading...</p>
-    <div class="divider"></div>
   </div>
+  <div class="hero-art"><img src="img/duel-bridge-960.webp" width="960" height="540" alt="" style="object-position:70% 50%"></div>
 </header>
 
+<main id="main">
 <section>
-  <div class="wrap reveal stack">
+  <div class="wrap stack">
     <div>
     <p class="note" id="clan-msg" hidden></p>
 
@@ -71,7 +71,6 @@
 
       <div>
         <h2 class="small">Every update</h2>
-        <div class="divider"></div>
         <div class="board">
           <table>
             <thead><tr><th>Date</th><th class="score">Glory</th><th class="score">Change</th><th class="score">Rank</th><th class="score wide-only">Honor</th></tr></thead>
@@ -86,13 +85,46 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    &copy; <span data-year></span> United Dueling Amity. Not affiliated with Roblox Corporation.
+</main>
+
+<section class="join-band" aria-labelledby="join-title">
+  <div class="wrap join-in">
+    <img class="join-art" src="img/uda-banner-1200.webp" width="1200" height="675" loading="lazy" alt="The UDA crest: a samurai mask wrapped in green snakes.">
+    <div class="join-copy">
+      <h2 id="join-title">Prove yourself in the <em>arena</em></h2>
+      <p>Whether you lead a clan or you're just getting started, this is where reputations are made.</p>
+      <a class="btn btn-gold" href="https://discord.gg/K6JbJSNu7H" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join UDA on Discord<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a href="./" class="logo"><img src="logo-mark.png?v=3" alt="" width="38" height="38">UDA</a>
+      <p>United Dueling Amity. The home of competitive Dueling Grounds on Roblox.</p>
+      <a class="btn btn-gold btn-sm" href="https://discord.gg/K6JbJSNu7H" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2a12.7 12.7 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join Discord</a>
+    </div>
+    <div class="foot-col">
+      <h3>Compete</h3>
+      <a href="leaderboard.html">Clan Glory</a>
+      <a href="bet.html">Match Predictions</a>
+      <a href="tournaments.html">Tournaments</a>
+    </div>
+    <div class="foot-col">
+      <h3>UDA</h3>
+      <a href="staff.html">Staff</a>
+      <a href="rules.html">Rules</a>
+      <a href="https://discord.gg/K6JbJSNu7H" target="_blank" rel="noopener">Discord</a>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <span>&copy; <span data-year></span> United Dueling Amity.</span>
+    <span>Not affiliated with Roblox Corporation.</span>
   </div>
 </footer>
 
-<script src="script.js?v=15"></script>
+<script src="script.js?v=16"></script>
 <script src="clan.js?v=1"></script>
 </body>
 </html>
