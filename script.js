@@ -136,16 +136,23 @@ if (!calm && 'IntersectionObserver' in window) {
   }
 }
 
-// Home page: the game trailer loops silently while it's on screen
+// Home page: the game trailer loops silently and plays by itself
 const trailer = document.getElementById('trailer');
 if (trailer) {
-  trailer.muted = true;
-  const play = () => trailer.play().catch(() => {});
-  let seen = true;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? play() : trailer.pause(); }).observe(trailer);
-  // Some phones (like iPhone Low Power Mode) block autoplay until the visitor touches the page
-  const nudge = () => { if (seen && trailer.paused) play(); };
-  ['touchstart', 'pointerdown', 'scroll'].forEach(ev => window.addEventListener(ev, nudge, { passive: true }));
+  trailer.muted = trailer.defaultMuted = true;
+  trailer.setAttribute('muted', '');
+  let seen = true, unlocked = false;
+  const play = () => { const p = trailer.play(); if (p) p.then(() => { unlocked = true; }).catch(() => {}); };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? play() : trailer.pause(); }, { rootMargin: '200px 0px' }).observe(trailer);
+  ['loadeddata', 'canplay'].forEach(ev => trailer.addEventListener(ev, () => { if (seen && trailer.paused) play(); }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && seen) play(); });
+  // If the phone blocked autoplay (like iPhone Low Power Mode), the first tap or click anywhere unlocks it
+  const unlock = () => {
+    if (unlocked) return;
+    trailer.play().then(() => { unlocked = true; if (!seen) trailer.pause(); }).catch(() => {});
+  };
+  ['touchend', 'click', 'keydown', 'scroll'].forEach(ev => window.addEventListener(ev, unlock, { passive: true }));
+  play();
 }
 
 // Numbers count up from zero the first time they show (clan page stats)
