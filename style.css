@@ -383,7 +383,10 @@ a.banner-name:hover, a.banner-name:focus-visible { text-decoration: underline; t
   opacity: calc(1 - var(--go) * 2.5); transform: translateY(calc(var(--go) * 60px));
 }
 .live #enter { display: inline-flex; }
-.live .leaves { display: block; position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.live .leaves { display: block; position: absolute; inset: 0; z-index: 0; transform-style: preserve-3d; pointer-events: none; }
+/* The leaves fly behind the logo and the text so they never cover the name */
+.live .portal { z-index: 1; }
+.live .intro, .live .arrival { z-index: 2; }
 /* --z is how deep a leaf is: nearer leaves rush past sooner and faster */
 .live .leaf {
   --travel: calc(var(--pass) * (500px + var(--z) * 900px));
