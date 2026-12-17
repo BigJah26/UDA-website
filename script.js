@@ -69,27 +69,16 @@ if (!calm && 'IntersectionObserver' in window) {
   });
 }
 
-// Home page: the game trailer loops while it's on screen
+// Home page: the game trailer loops silently while it's on screen
 const trailer = document.getElementById('trailer');
 if (trailer) {
-  const sound = document.getElementById('trailer-sound');
-  let wanted = !calm;   // reduced motion: wait for a tap instead of autoplaying
-  const label = () => {
-    if (!wanted) { sound.textContent = 'Play trailer'; sound.setAttribute('aria-pressed', 'false'); return; }
-    sound.textContent = trailer.muted ? 'Sound on' : 'Sound off';
-    sound.setAttribute('aria-pressed', String(!trailer.muted));
-  };
-  let seen = false;
-  new IntersectionObserver(([e]) => {
-    seen = e.isIntersecting;
-    if (seen && wanted) trailer.play().catch(() => {}); else trailer.pause();
-  }, { threshold: 0.25 }).observe(trailer);
-  sound.addEventListener('click', () => {
-    if (!wanted) { wanted = true; trailer.play().catch(() => {}); }
-    else trailer.muted = !trailer.muted;
-    label();
-  });
-  label();
+  trailer.muted = true;
+  const play = () => trailer.play().catch(() => {});
+  let seen = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? play() : trailer.pause(); }).observe(trailer);
+  // Some phones (like iPhone Low Power Mode) block autoplay until the visitor touches the page
+  const nudge = () => { if (seen && trailer.paused) play(); };
+  ['touchstart', 'pointerdown', 'scroll'].forEach(ev => window.addEventListener(ev, nudge, { passive: true }));
 }
 
 // Numbers count up from zero the first time they show (clan page stats)
