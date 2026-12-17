@@ -371,8 +371,12 @@ a.banner-name:hover, a.banner-name:focus-visible { text-decoration: underline; t
 .live .ring {
   transform: scale(calc(1 + var(--pass) * var(--pass) * 5.5)) rotate(calc(var(--pass) * 28deg));
   opacity: calc((1 - var(--pass)) * 3);
-  filter: brightness(1.35) drop-shadow(0 0 18px rgba(40,220,180,.35));
+  will-change: transform, opacity;
 }
+.live .sky, .live .letters { will-change: transform; }
+/* Once the hero is off screen, stop drawing it and pause its animations */
+.flight.asleep .stage { visibility: hidden; }
+.flight.asleep *, .flight.asleep *::before, .flight.asleep *::after { animation-play-state: paused !important; }
 .live .letters { transform: translateZ(calc(40px + var(--go) * 620px)); opacity: calc(1 - var(--go) * 1.15); }
 .live .intro {
   position: absolute; left: 20px; right: 20px; bottom: 4vh;

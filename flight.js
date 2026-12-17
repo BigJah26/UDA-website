@@ -17,7 +17,7 @@
   const rand = (from, to) => { seed = (seed * 16807) % 2147483647; return from + (seed / 2147483647) * (to - from); };
 
   const sky = document.getElementById('stars');
-  const count = window.innerWidth < 760 ? 60 : 130;
+  const count = window.innerWidth < 760 ? 40 : 100;
   for (let i = 0; i < count && sky.childElementCount < count; i++) {
     const s = document.createElement('span');
     const glint = i % 14 === 0;
@@ -69,15 +69,22 @@
   const distance = () => flight.offsetHeight - stage.offsetHeight;
   const target = () => clamp((stage.getBoundingClientRect().top - flight.getBoundingClientRect().top) / distance());
 
+  // Only touch a value when it changes: each change makes the browser restyle the whole hero
+  const shown = {};
+  function put(name, value) {
+    if (shown[name] === value) return;
+    shown[name] = value;
+    flight.style.setProperty(name, value);
+  }
   function draw() {
-    flight.style.setProperty('--go', span(at, 0.04, 0.30).toFixed(4));
-    flight.style.setProperty('--pass', span(at, 0.10, 0.58).toFixed(4));
-    flight.style.setProperty('--land', span(at, 0.22, 0.80).toFixed(4));
-    flight.style.setProperty('--mx', mx.toFixed(3));
-    flight.style.setProperty('--my', my.toFixed(3));
+    put('--go', span(at, 0.04, 0.30).toFixed(3));
+    put('--pass', span(at, 0.10, 0.58).toFixed(3));
+    put('--land', span(at, 0.22, 0.80).toFixed(3));
+    put('--mx', mx.toFixed(3));
+    put('--my', my.toFixed(3));
     // keep invisible buttons out of reach of clicks and the keyboard
-    intro.inert = at > 0.22;
-    arrival.inert = at < 0.58;
+    if (intro.inert !== at > 0.22) intro.inert = at > 0.22;
+    if (arrival.inert !== at < 0.58) arrival.inert = at < 0.58;
   }
 
   function tick() {
@@ -98,9 +105,12 @@
     live = !still.matches && window.innerHeight >= 560;
     flight.classList.toggle('live', live);
     if (live) { at = target(); draw(); return; }
-    ['--go', '--pass', '--land', '--mx', '--my'].forEach(p => flight.style.removeProperty(p));
+    ['--go', '--pass', '--land', '--mx', '--my'].forEach(p => { flight.style.removeProperty(p); delete shown[p]; });
     intro.inert = arrival.inert = false;
   }
+
+  // Pause the hero while it's off screen
+  new IntersectionObserver(([e]) => flight.classList.toggle('asleep', !e.isIntersecting)).observe(flight);
 
   window.addEventListener('scroll', wake, { passive: true });
   window.addEventListener('resize', () => { setMode(); wake(); });
