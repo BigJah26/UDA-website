@@ -250,7 +250,7 @@ ol.rules li::before {
 footer.site-foot { background: #010d0b; color: var(--muted); font-size: .92rem; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 40px; padding-top: 64px; padding-bottom: 48px; }
 .foot-brand .logo { color: var(--text); margin-bottom: 16px; }
-.foot-brand p { max-width: 36ch; margin-bottom: 22px; }
+.foot-brand p { max-width: 36ch; }
 .foot-col h3 { font-size: 1.15rem; color: var(--text); margin-bottom: 14px; letter-spacing: .06em; }
 .foot-col a { display: block; padding: 6px 0; transition: color .2s; }
 .foot-col a:hover { color: var(--gold); }
