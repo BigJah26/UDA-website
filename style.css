@@ -262,7 +262,7 @@ footer.site-foot { background: #010d0b; color: var(--muted); font-size: .92rem; 
 /* ---------- Home: what's happening (one big photo tile, two stacked) ---------- */
 .tiles { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 20px; }
 .tile { display: flex; flex-direction: column; background: var(--surface); transition: background-color .45s var(--soft); }
-.tile:hover { background: var(--surface-2); }
+.tile:hover { background-color: var(--surface-2); }
 .tile.big { grid-row: span 2; }
 .tile-pic { position: relative; overflow: hidden; aspect-ratio: 16 / 9; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); }
 .tile.big .tile-pic { aspect-ratio: auto; flex: 1; min-height: 300px; }
@@ -559,6 +559,46 @@ a.banner-name:hover, a.banner-name:focus-visible { text-decoration: underline; t
 .portal .ring { animation: float 5s cubic-bezier(.45,0,.55,1) infinite alternate; }
 .portal::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 230, 170, .45), rgba(70, 230, 170, 0)); animation: breathe 5s cubic-bezier(.45,0,.55,1) infinite alternate; pointer-events: none; }
 .live .portal::before { opacity: calc(1 - var(--pass) * 2.4); }
+
+/* ---------- More motion ---------- */
+/* Gold scroll progress line under the top bar */
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: linear-gradient(90deg, var(--emerald), var(--gold) 70%, var(--gold-hi)); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+nav.bar { transition: box-shadow .6s var(--soft), background-color .6s var(--soft); }
+nav.bar.scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+
+/* Headings: each word rises out of a mask */
+.words .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.words .w > span { display: inline-block; transform: translateY(105%); transition: transform 1.1s var(--soft); transition-delay: calc(var(--i) * 70ms); }
+.words.said .w > span { transform: none; }
+
+/* Photos: a gold light sweeps across as the picture settles in */
+.motion .tile .tile-pic img, .motion .shots img { scale: 1.16; filter: brightness(.45) saturate(.7); transition: scale 1.8s var(--soft), filter 1.4s var(--soft), transform 1.4s var(--soft); }
+.motion .tile.in .tile-pic img, .motion .shots figure.in img, .motion .game-in > .in img { scale: 1; filter: none; }
+.motion .tile .tile-pic::after, .motion .shots figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(243, 207, 110, .55) 50%, transparent 70%); transform: translateX(-110%); pointer-events: none; }
+.motion .tile.in .tile-pic::after, .motion .shots figure.in::after, .motion .game-in > .in figure::after { animation: sweep 1.6s var(--soft) .15s both; }
+@keyframes sweep { to { transform: translateX(110%); } }
+.shots figure { position: relative; overflow: hidden; }
+
+/* Tiles: a soft light follows the pointer and a gold line draws under the text */
+.tile { position: relative; background-image: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(95, 224, 168, .13), transparent 62%); background-size: 100% 100%; background-repeat: no-repeat; }
+.tile:not(:hover) { background-image: none; }
+.tile-body { background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 2px no-repeat; transition: background-size .8s var(--soft); }
+.tile:hover .tile-body { background-size: 100% 2px; }
+
+/* Slow drift for big photos and the trailer while scrolling */
+.hero-art { overflow: hidden; }
+.hero-art img, .game-art video { translate: 0 calc(var(--py, 0) * 1px); }
+.motion .hero-art img { inset: -7% 0; height: 114%; }
+.game-art { overflow: hidden; }
+.motion .game-art video { position: relative; top: -8%; height: 116%; }
+
+/* The join crest floats like the hero crest */
+.join-art { animation: float 6s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+
+/* Leaderboard: the top three ranks shimmer */
+td.rank.r1, td.rank.r2, td.rank.r3 { background: linear-gradient(100deg, currentColor 40%, #fff7dc 50%, currentColor 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shimmer 4s cubic-bezier(.45, 0, .55, 1) infinite; }
+td.rank.r2 { animation-delay: .4s; } td.rank.r3 { animation-delay: .8s; }
+@keyframes shimmer { 0%, 55% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 
 /* Table rows slide in one after another */
 @keyframes row-in { from { opacity: 0; transform: translateY(8px); } }
