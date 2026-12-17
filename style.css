@@ -293,9 +293,13 @@ footer.site-foot { background: #010d0b; color: var(--muted); font-size: .92rem; 
 /* ---------- Home: the game, full-bleed ---------- */
 .game { position: relative; padding: 0; overflow: hidden; background: var(--ink); }
 .game-art { position: absolute; inset: 0; }
-.game-art img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.game-art video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.sound { position: absolute; right: 20px; bottom: 20px; z-index: 2; padding: 9px 14px; border: 1px solid var(--line-strong); background: rgba(2, 20, 17, .7); color: var(--text); font: 700 .78rem/1 var(--display); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: border-color .35s var(--soft), color .35s var(--soft); }
+.sound:hover, .sound[aria-pressed="true"] { border-color: var(--gold); color: var(--gold-hi); }
+.sound:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .game-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2, 20, 17, .96) 0%, rgba(2, 20, 17, .82) 34%, rgba(2, 20, 17, 0) 70%), linear-gradient(0deg, rgba(2, 20, 17, .9) 0%, rgba(2, 20, 17, 0) 30%); }
-.game-in { position: relative; min-height: clamp(520px, 52vw, 720px); display: flex; flex-direction: column; justify-content: center; padding-top: 72px; padding-bottom: 72px; }
+.game-in { position: relative; pointer-events: none; min-height: clamp(520px, 52vw, 720px); display: flex; flex-direction: column; justify-content: center; padding-top: 72px; padding-bottom: 72px; }
+.game-in > * { pointer-events: auto; }
 .game-logo { width: 150px; height: 150px; mix-blend-mode: screen; margin: 0 0 10px -14px; }
 .game h2 { max-width: 12ch; }
 .game p { color: #c3dad2; max-width: 46ch; font-size: 1.05rem; }
@@ -304,7 +308,8 @@ footer.site-foot { background: #010d0b; color: var(--muted); font-size: .92rem; 
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line-strong); }
 .shots figcaption { color: var(--muted); font-size: .78rem; margin-top: 6px; }
 @media (max-width: 760px) {
-  .game-art { position: relative; height: 240px; }
+  .game-art { position: relative; height: auto; aspect-ratio: 16 / 9; }
+  .sound { right: 12px; bottom: 12px; }
   .game-art::after { background: linear-gradient(0deg, var(--ink) 0%, rgba(2, 20, 17, 0) 60%); }
   .game-in { min-height: 0; padding-top: 0; padding-bottom: 56px; }
   .game-logo { width: 110px; height: 110px; margin-top: -40px; }
