@@ -33,7 +33,7 @@ UDA is the one place that ties Dueling Grounds clans together: official clan tou
 ## Brand Commitments
 - Name: United Dueling Amity, short UDA.
 - Colors: deep green-black, emerald and mint greens, and gold (from the UDA logo and Discord banner). Binding: keep this scheme.
-- Assets: the animated dragon ring and UDA letters logo (home hero, kept by the owner's choice), the UDA Discord banner art (samurai, green snakes, gold title), and Dueling Grounds art and screenshots supplied by the owner.
+- Assets: the UDA crest logo (samurai in black and gold inside a ring of green snakes; home hero and top bar, chosen by the owner), the UDA Discord banner art (samurai, green snakes, gold title), and Dueling Grounds art and screenshots supplied by the owner.
 - Layout reference (binding, set by the owner): the Riot Games website.
 
 ## Evidence on Hand
@@ -49,4 +49,4 @@ UDA is the one place that ties Dueling Grounds clans together: official clan tou
 4. One UDA across every page: same menu, footer and voice.
 
 ## Accessibility & Inclusion
-Young audience on mixed devices: readable text contrast on dark backgrounds, keyboard-usable menus and controls, and reduced motion respected (the dragon hero already falls back to a still layout).
+Young audience on mixed devices: readable text contrast on dark backgrounds, keyboard-usable menus and controls, and reduced motion respected (the waving clan banners stop when reduced motion is on).

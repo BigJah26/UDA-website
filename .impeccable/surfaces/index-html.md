@@ -12,7 +12,7 @@ related_targets: ["leaderboard.html","clan.html","bet.html","tournaments.html","
 - Audience: Dueling Grounds players and clan members, mostly on phones.
 - Job: understand UDA in seconds and join the Discord; then standings, tournaments, predictions.
 - Proof: live Glory top 3 from Herald, next tournament from Duke, owner-supplied game art.
-- Constraints: keep the animated dragon hero (owner's choice), keep the green and gold scheme, Riot Games site as the layout reference, no invented numbers.
+- Constraints: the UDA crest is the hero (owner's choice), keep the green and gold scheme, Riot Games site as the layout reference, no invented numbers.
 
 ## Direction contract
 
@@ -20,9 +20,9 @@ THESIS: UDA's site behaves like a game publisher's front door (Riot's anatomy: a
 
 OWN-WORLD: Green-black ground (#04211e family, deeper #031714 bars), emerald and mint for data, gold (#e5b443 family) reserved for the one action and first place. Heavy condensed uppercase display (Big Shoulders Display), Inter for reading. Square-cornered photo tiles with a thin gold rule on hover, no glass, no gradients on text.
 
-STORY: The visitor meets the dragon ring, sees who leads the arena, is offered Join the Discord in gold, then scrolls through wide photo rows: Tournaments, Clan Glory, Match Predictions, the game itself, and a full-bleed banner close that repeats Join.
+STORY: The visitor meets the UDA crest, is offered Join the Discord in gold, sees who leads the arena, then scrolls through wide photo rows: Tournaments, Clan Glory, Match Predictions, the game itself, and a full-bleed banner close that repeats Join.
 
-FIRST VIEWPORT: Black top bar (logo left, uppercase links, gold Join Discord button right) over the existing full-height dragon flight scene; intro line and gold Join button under the ring.
+FIRST VIEWPORT: Black top bar (logo left, uppercase links, gold Join Discord button right) over the UDA crest on a deep green glow; intro line and gold Join button under the crest.
 
 FORM: Riot Games website layout (top bar, hero, photo rows, big footer). seed: none (pinned) "Use the riot games website as a reference for the UDA website. Keep the color scheme, and use the photos I just sent"
 
