@@ -13,7 +13,7 @@ web
 - **UDA staff** who point people to the rules and staff list.
 
 ## Product Purpose
-United Dueling Amity (UDA) is the organized competition hub for the Roblox game Dueling Grounds: an alliance of clans with official tournaments, clan wars, rules, a staff team and the UDSC (fair play). The website is its public front door. Success means a visitor understands what UDA is in seconds and joins the Discord, and members come back for standings, tournaments and predictions.
+United Dueling Amity (UDA) is the organized competition hub for the Roblox game Dueling Grounds: an alliance of clans with official tournaments, clan wars, rules and a staff team that keeps play fair. The website is its public front door. Success means a visitor understands what UDA is in seconds and joins the Discord, and members come back for standings, tournaments and predictions.
 
 ## Positioning
 UDA is the one place that ties Dueling Grounds clans together: official clan tournaments run through its Duke bot, official in-game Clan Glory standings posted by its staff, and Match Predictions paid in the server's own Scales currency.
@@ -26,7 +26,7 @@ UDA is the one place that ties Dueling Grounds clans together: official clan tou
 ## Capabilities and Constraints
 - Pages: Home, Leaderboard (Clan Glory), Clan pages (Glory history charts), Match Predictions (Discord login, bets), Tournaments, Staff, Rules.
 - Primary home action: **Join the UDA Discord** (https://discord.gg/K6JbJSNu7H).
-- Terms: Clan Glory, Honor, Scales, Match Predictions, Duke, Herald, UDSC, clan tags like [UDA].
+- Terms: Clan Glory, Honor, Scales, Match Predictions, Duke, Herald, clan tags like [UDA].
 - Not affiliated with Roblox Corporation; the footer says so.
 - Banner Points, challenges and bounties were retired. Never mention them.
 
