@@ -36,48 +36,14 @@ document.querySelectorAll('.links a').forEach(a => {
 
 // Mobile menu
 const links = document.querySelector('.links');
-document.querySelector('.menu-btn')?.addEventListener('click', () => links.classList.toggle('open'));
-links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
-
-// Fade sections in as they scroll into view
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-/* ---------- Button click animation ---------- */
-
-function playClick(el, e) {
-  const r = el.getBoundingClientRect();
-  const dot = document.createElement('span');
-  dot.className = 'ripple';
-  dot.style.left = (e.clientX ? e.clientX - r.left : r.width / 2) + 'px';
-  dot.style.top = (e.clientY ? e.clientY - r.top : r.height / 2) + 'px';
-  el.appendChild(dot);
-  el.classList.remove('clicked'); void el.offsetWidth; el.classList.add('clicked');
-  setTimeout(() => { dot.remove(); el.classList.remove('clicked'); }, 600);
+const menuBtn = document.querySelector('.menu-btn');
+function setMenu(open) {
+  links?.classList.toggle('open', open);
+  menuBtn?.setAttribute('aria-expanded', String(open));
 }
-
-const CLICK_DELAY = 380; // milliseconds to wait so the animation is visible
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-document.querySelectorAll('a.btn').forEach(btn => {
-  btn.addEventListener('click', e => {
-    if (reduceMotion || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    playClick(btn, e);
-    const href = btn.getAttribute('href');
-    setTimeout(() => {
-      if (href.startsWith('#')) {
-        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-      } else if (btn.target === '_blank') {
-        window.open(href, '_blank', 'noopener');
-      } else {
-        window.location.href = href;
-      }
-    }, CLICK_DELAY);
-  });
-});
+menuBtn?.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
 /* ---------- Data helpers ---------- */
 
@@ -243,9 +209,9 @@ function resultCard(r) {
     <div style="flex: 1;">
       <span class="tag"></span><h3></h3>
       <p class="notes"></p>
-      <p class="result-line"><span>&#127942; Champion:</span> <strong class="champ"></strong></p>
-      <p class="result-line runner"><span>&#129352; Runner-up:</span> <strong class="ru"></strong></p>
-      <p class="result-line scoreline"><span>&#9876;&#65039; Final score:</span> <strong class="sc"></strong></p>
+      <p class="result-line"><span>Champion:</span> <strong class="champ"></strong></p>
+      <p class="result-line runner"><span>Runner-up:</span> <strong class="ru"></strong></p>
+      <p class="result-line scoreline"><span>Final score:</span> <strong class="sc"></strong></p>
     </div>`;
   card.querySelector('.m').textContent = MONTHS[Number(m) - 1] || 'DONE';
   card.querySelector('.d').textContent = d || '--';
@@ -276,7 +242,6 @@ if (nextEvent) {
     nextEvent.innerHTML = '';
     const card = eventCard(events[0]);
     card.classList.remove('card');
-    card.style.padding = '0';
     nextEvent.appendChild(card);
   });
 }
