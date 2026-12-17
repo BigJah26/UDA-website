@@ -57,7 +57,7 @@ if (!calm && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('motion');
   const seen = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  }), { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
   const groups = new Map();
   document.querySelectorAll(REVEAL.join(',')).forEach(el => {
     if (el.closest('.flight')) return;
@@ -76,9 +76,9 @@ function countUp(el) {
   if (!m) return;
   const end = Number(m[2].replace(/,/g, ''));
   if (!end) return;
-  const start = performance.now(), ms = 900;
+  const start = performance.now(), ms = 1600;
   const step = now => {
-    const t = Math.min(1, (now - start) / ms), eased = 1 - Math.pow(1 - t, 3);
+    const t = Math.min(1, (now - start) / ms), eased = 1 - Math.pow(1 - t, 4);
     el.textContent = m[1] + Math.round(end * eased).toLocaleString() + m[3];
     if (t < 1) requestAnimationFrame(step); else el.textContent = text;
   };
