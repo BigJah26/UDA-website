@@ -45,6 +45,75 @@ menuBtn?.addEventListener('click', () => setMenu(!links.classList.contains('open
 links?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+/* ---------- Motion ---------- */
+
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Scroll reveal: groups of siblings come in one after another
+const REVEAL = ['#happening .head-row', '.tiles > .tile', '.who-we-are > h2', '.who-we-are .sub', '.pillars > div',
+  '.game-in > *', '.join-art', '.join-copy', '.foot-grid > *', 'main#main > section .stack > div > h2',
+  '.grid > .card', '.callout', 'ol.rules > li', '.stat-row > .stat', '.chart-card', '.board', '.markets', '.account'];
+if (!calm && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('motion');
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
+  }), { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+  const groups = new Map();
+  document.querySelectorAll(REVEAL.join(',')).forEach(el => {
+    if (el.closest('.flight')) return;
+    const n = groups.get(el.parentElement) || 0;
+    groups.set(el.parentElement, n + 1);
+    el.dataset.reveal = '';
+    el.style.setProperty('--d', Math.min(n, 6));
+    seen.observe(el);
+  });
+}
+
+// Home page: the game trailer loops while it's on screen
+const trailer = document.getElementById('trailer');
+if (trailer) {
+  const sound = document.getElementById('trailer-sound');
+  let wanted = !calm;   // reduced motion: wait for a tap instead of autoplaying
+  const label = () => {
+    if (!wanted) { sound.textContent = 'Play trailer'; sound.setAttribute('aria-pressed', 'false'); return; }
+    sound.textContent = trailer.muted ? 'Sound on' : 'Sound off';
+    sound.setAttribute('aria-pressed', String(!trailer.muted));
+  };
+  let seen = false;
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen && wanted) trailer.play().catch(() => {}); else trailer.pause();
+  }, { threshold: 0.25 }).observe(trailer);
+  sound.addEventListener('click', () => {
+    if (!wanted) { wanted = true; trailer.play().catch(() => {}); }
+    else trailer.muted = !trailer.muted;
+    label();
+  });
+  label();
+}
+
+// Numbers count up from zero the first time they show (clan page stats)
+function countUp(el) {
+  const text = el.textContent;
+  const m = text.match(/^(\D*)([\d,]+)(.*)$/);
+  if (!m) return;
+  const end = Number(m[2].replace(/,/g, ''));
+  if (!end) return;
+  const start = performance.now(), ms = 1600;
+  const step = now => {
+    const t = Math.min(1, (now - start) / ms), eased = 1 - Math.pow(1 - t, 4);
+    el.textContent = m[1] + Math.round(end * eased).toLocaleString() + m[3];
+    if (t < 1) requestAnimationFrame(step); else el.textContent = text;
+  };
+  requestAnimationFrame(step);
+}
+if (!calm) {
+  document.querySelectorAll('.stat-value').forEach(el => {
+    const watch = new MutationObserver(() => { if (/\d/.test(el.textContent)) { watch.disconnect(); countUp(el); } });
+    watch.observe(el, { childList: true, characterData: true, subtree: true });
+  });
+}
+
 /* ---------- Data helpers ---------- */
 
 async function getJSON(url) {

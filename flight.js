@@ -100,9 +100,9 @@
     if (!live) return;
     if (!pinWorks()) { unpinned = true; setMode(); return; }
     const goal = target();
-    at += (goal - at) * 0.14;
-    mx += (tx - mx) * 0.08;
-    my += (ty - my) * 0.08;
+    at += (goal - at) * 0.1;
+    mx += (tx - mx) * 0.06;
+    my += (ty - my) * 0.06;
     const moving = Math.abs(goal - at) > 0.0005 || Math.abs(tx - mx) > 0.002 || Math.abs(ty - my) > 0.002;
     if (!moving) { at = goal; mx = tx; my = ty; }
     draw();
