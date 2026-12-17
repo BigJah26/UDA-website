@@ -60,13 +60,80 @@ if (!calm && 'IntersectionObserver' in window) {
   }), { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
   const groups = new Map();
   document.querySelectorAll(REVEAL.join(',')).forEach(el => {
-    if (el.closest('.flight')) return;
+    if (el.closest('.flight') || el.matches('h2')) return;   // headings get the word rise instead
     const n = groups.get(el.parentElement) || 0;
     groups.set(el.parentElement, n + 1);
     el.dataset.reveal = '';
     el.style.setProperty('--d', Math.min(n, 6));
     seen.observe(el);
   });
+}
+
+if (!calm && 'IntersectionObserver' in window) {
+  // Headings: split into words that rise one by one
+  const said = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('said'); said.unobserve(e.target); }
+  }), { threshold: 0.3 });
+  document.querySelectorAll('main h2, .join-band h2').forEach(h => {
+    if (h.closest('.flight')) return;
+    let i = 0;
+    const wrap = node => { const w = document.createElement('span'); w.className = 'w'; const inner = document.createElement('span'); inner.style.setProperty('--i', i++); w.appendChild(inner); inner.appendChild(node); return w; };
+    [...h.childNodes].forEach(node => {
+      if (node.nodeType === 3) {
+        const parts = node.textContent.split(/(\s+)/);
+        const frag = document.createDocumentFragment();
+        parts.forEach(p => { if (!p) return; frag.appendChild(/^\s+$/.test(p) ? document.createTextNode(p) : wrap(document.createTextNode(p))); });
+        h.replaceChild(frag, node);
+      } else {
+        const marker = document.createTextNode('');
+        h.replaceChild(marker, node);
+        h.replaceChild(wrap(node), marker);
+      }
+    });
+    h.classList.add('words');
+    said.observe(h);
+  });
+
+  // Top bar: gold progress line and a shadow once you scroll
+  const bar = document.querySelector('nav.bar');
+  const line = document.createElement('div');
+  line.className = 'progress';
+  if (bar) bar.appendChild(line);
+
+  // Big photos and the trailer drift a little slower than the page
+  const drifters = [...document.querySelectorAll('.hero-art img, .game-art video')];
+  const onScreen = new Set();
+  const peek = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
+  drifters.forEach(d => peek.observe(d.parentElement));
+
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    line.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+    if (bar) bar.classList.toggle('scrolled', scrollY > 8);
+    const vh = innerHeight;
+    drifters.forEach(d => {
+      const box = d.parentElement;
+      if (!onScreen.has(box)) return;
+      const r = box.getBoundingClientRect();
+      const t = (r.top + r.height / 2 - vh / 2) / (vh + r.height);   // -0.5 .. 0.5
+      d.style.setProperty('--py', (t * r.height * 0.14).toFixed(1));
+    });
+  };
+  const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  frame();
+
+  // Tiles: a soft light follows the pointer
+  if (matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.tile').forEach(t => t.addEventListener('pointermove', e => {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--sx', (e.clientX - r.left) + 'px');
+      t.style.setProperty('--sy', (e.clientY - r.top) + 'px');
+    }));
+  }
 }
 
 // Home page: the game trailer loops silently while it's on screen
