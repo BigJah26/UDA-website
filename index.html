@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,10 +144,9 @@
 
 <section class="game" aria-labelledby="game-title">
   <div class="game-art">
-    <video id="trailer" muted loop playsinline preload="none" poster="img/dg-trailer-poster.webp" aria-label="Dueling Grounds game trailer">
-      <source src="video/dg-trailer.mp4?v=1" type="video/mp4">
+    <video id="trailer" autoplay muted loop playsinline disablepictureinpicture preload="auto" poster="img/dg-trailer-poster.webp" aria-label="Dueling Grounds game trailer">
+      <source src="video/dg-trailer.mp4?v=2" type="video/mp4">
     </video>
-    <button class="sound" type="button" id="trailer-sound" aria-pressed="false">Sound on</button>
   </div>
   <div class="wrap game-in">
     <img class="game-logo" src="img/dueling-grounds-logo.webp" width="225" height="225" alt="Dueling Grounds logo" loading="lazy">
@@ -199,7 +198,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 <script src="flight.js?v=25"></script>
 </body>
 </html>
