@@ -95,7 +95,7 @@ h3 { font-weight: 800; font-size: 1.55rem; line-height: 1; }
   background: var(--gold); color: var(--on-gold);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
 }
-.btn-gold:hover, .btn-primary:hover { background: var(--gold-hi); }
+.btn-gold:hover, .btn-primary:hover { background-color: var(--gold-hi); }
 .btn-gold:focus-visible, .btn-primary:focus-visible { outline: 0; box-shadow: inset 0 0 0 3px var(--on-gold), inset 0 0 0 5px var(--gold-hi); }
 .btn-ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 .btn-ghost:hover { background: rgba(130, 225, 190, 0.08); box-shadow: inset 0 0 0 1.5px var(--text); }
@@ -530,6 +530,45 @@ a.banner-name:hover, a.banner-name:focus-visible { text-decoration: underline; t
 .tip-key { width: 12px; height: 2px; display: inline-block; }
 .tip-extra { color: var(--muted); font-size: .76rem; }
 #clan-body:not([hidden]) { display: grid; gap: 22px; }
+
+/* ---------- Motion ----------
+   Everything here is skipped when the visitor asks for reduced motion (see the end of the file). */
+
+/* Scroll reveal: script.js tags these and adds .in when they come into view. --d staggers siblings. */
+.motion [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+.motion [data-reveal].in { opacity: 1; transform: none; }
+
+/* Inner page headers: the title rises in and the photo settles from a slight zoom */
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+@keyframes settle { from { transform: scale(1.12); } }
+.page-hero h1 { animation: rise .9s var(--ease) both; }
+.page-hero p { animation: rise .9s var(--ease) .12s both; }
+.hero-art img { animation: settle 2.4s var(--ease) both; }
+
+/* Gold buttons: a sweep of light on hover, and the main hero button shines on its own every few seconds */
+.btn-gold, .btn-primary { background-image: linear-gradient(105deg, transparent 38%, rgba(255, 249, 220, .75) 50%, transparent 62%); background-size: 260% 100%; background-position: 130% 0; background-repeat: no-repeat; transition: background-color .25s var(--ease), background-position .7s var(--ease); }
+.btn-gold:hover, .btn-primary:hover { background-position: -30% 0; }
+@keyframes sheen { 0%, 70% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+.intro .btn-gold { animation: sheen 4.5s ease-in-out 1.2s infinite; }
+
+/* The crest floats gently at rest, with a soft glow breathing behind it */
+@keyframes float { from { translate: 0 -6px; } to { translate: 0 6px; } }
+@keyframes breathe { from { opacity: .35; transform: scale(.92); } to { opacity: .8; transform: scale(1.04); } }
+.portal .ring { animation: float 3.6s ease-in-out infinite alternate; }
+.portal::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(70, 230, 170, .45), rgba(70, 230, 170, 0)); animation: breathe 3.6s ease-in-out infinite alternate; pointer-events: none; }
+.live .portal::before { opacity: calc(1 - var(--pass) * 2.4); }
+
+/* Table rows slide in one after another */
+@keyframes row-in { from { opacity: 0; transform: translateX(-14px); } }
+#board-body tr, #history-body tr { animation: row-in .5s var(--ease) both; }
+#board-body tr:nth-child(2), #history-body tr:nth-child(2) { animation-delay: .04s; }
+#board-body tr:nth-child(3), #history-body tr:nth-child(3) { animation-delay: .08s; }
+#board-body tr:nth-child(4), #history-body tr:nth-child(4) { animation-delay: .12s; }
+#board-body tr:nth-child(5), #history-body tr:nth-child(5) { animation-delay: .16s; }
+#board-body tr:nth-child(6), #history-body tr:nth-child(6) { animation-delay: .2s; }
+#board-body tr:nth-child(7), #history-body tr:nth-child(7) { animation-delay: .24s; }
+#board-body tr:nth-child(8), #history-body tr:nth-child(8) { animation-delay: .28s; }
+#board-body tr:nth-child(n+9), #history-body tr:nth-child(n+9) { animation-delay: .32s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
