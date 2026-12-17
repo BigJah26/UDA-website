@@ -61,7 +61,7 @@
   /* ---------- the flight ---------- */
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(pointer: fine)').matches;
-  let live = false, frame = 0;
+  let live = false, frame = 0, unpinned = false;
   let at = 0, mx = 0, my = 0, tx = 0, ty = 0;   // eased values and pointer targets
 
   const clamp = v => Math.min(1, Math.max(0, v));
@@ -87,9 +87,18 @@
     if (arrival.inert !== at < 0.58) arrival.inert = at < 0.58;
   }
 
+  // If the browser won't keep the stage pinned while the hero scrolls, fall back to the plain stacked layout
+  // instead of leaving an empty gap under it.
+  function pinWorks() {
+    const f = flight.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    const inside = f.top < -60 && f.bottom > window.innerHeight + 60;
+    return !inside || s.top > -40;   // a pinned stage stays on screen under the top bar
+  }
+
   function tick() {
     frame = 0;
     if (!live) return;
+    if (!pinWorks()) { unpinned = true; setMode(); return; }
     const goal = target();
     at += (goal - at) * 0.14;
     mx += (tx - mx) * 0.08;
@@ -102,7 +111,7 @@
   function wake() { if (live && !frame) frame = requestAnimationFrame(tick); }
 
   function setMode() {
-    live = !still.matches && window.innerHeight >= 560;
+    live = !unpinned && !still.matches && window.innerHeight >= 560;
     flight.classList.toggle('live', live);
     if (live) { at = target(); draw(); return; }
     ['--go', '--pass', '--land', '--mx', '--my'].forEach(p => { flight.style.removeProperty(p); delete shown[p]; });
